@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="logo.jpg" type="image/svg+xml">
+<link rel="icon" href="logo.jpg" type="image/jpeg">
 <link rel="apple-touch-icon" href="logo.jpg">
 <title>Selim Trade Center — Management System</title>
 
@@ -3027,4 +3027,29 @@ button:focus-visible,input:focus,select:focus,textarea:focus{outline-color:#d9a4
 .arrears-print-logo{display:block;width:170px;height:76px;object-fit:contain;margin:0 auto 6px}
 @media(max-width:600px){.login-brand .mark{width:160px!important;height:84px!important}.sidebar-mark{width:72px!important;height:42px!important}#reportOutput .stc-monthly-brand img{width:105px;height:58px}}
 @media print{#reportOutput .stc-monthly-brand img,.arrears-print-logo,.receipt .brand-logo,.receipt .building-photo,#reportOutput .stc-annual-logo-img{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;filter:none!important}}
-</style></body></html>
+</style>
+<style id="stc-logo-visibility-final-fix">
+/* Keep statement logos in their original full colour; never tint, fade or blend them. */
+#reportOutput .stc-annual-logo-img,
+#reportOutput .stc-monthly-brand img,
+.receipt .brand-logo,
+.receipt .building-photo,
+.arrears-print-logo,
+.login-brand .mark img,
+.app-header-brand img,
+.sidebar-mark img {
+  filter:none !important;
+  opacity:1 !important;
+  mix-blend-mode:normal !important;
+  visibility:visible !important;
+  -webkit-print-color-adjust:exact !important;
+  print-color-adjust:exact !important;
+}
+#reportOutput .stc-annual-logo-img {
+  object-fit:contain !important;
+  background:#fff !important;
+  max-width:100% !important;
+  max-height:31mm !important;
+}
+</style>
+</body></html>
