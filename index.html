@@ -988,7 +988,104 @@ function printDashboardArrears(){
   const report=box.cloneNode(true);
   report.querySelectorAll('.no-print,button').forEach(el=>el.remove());
   report.querySelectorAll('.arrears-print-heading').forEach(el=>el.style.display='block');
-  const html='<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>দোকান বকেয়া তালিকা</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}html,body{margin:0;padding:0;color:#111;background:#fff;font-family:"Noto Sans Bengali","Noto Sans Bengali UI",Arial,sans-serif;font-size:10pt}body{padding:0}.arrears-print-heading{display:block!important;text-align:center;margin:0 0 12px}.arrears-print-heading h2{margin:0;font-size:20pt}.arrears-print-heading h3{margin:3px 0;font-size:14pt}.arrears-print-heading p{margin:3px 0;font-size:10pt}.bar{display:none!important}.tablewrap{width:100%;overflow:visible!important}table{width:100%;border-collapse:collapse}th,td{font-family:"Noto Sans Bengali","Noto Sans Bengali UI",Arial,sans-serif;font-size:10pt;padding:8px 7px;border:1px solid #888;text-align:left}th{background:#edf2f7;-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid;page-break-inside:avoid}@page{size:A4 portrait;margin:15mm}@media print{html,body{margin:0!important;padding:0!important}body{font-size:10pt!important}}</style></head><body>'+report.outerHTML+'</body></html>';
+  const html='<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>দোকান বকেয়া তালিকা</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}html,body{margin:0;padding:0;color:#111;background:#fff;font-family:"Noto Sans Bengali","Noto Sans Bengali UI",Arial,sans-serif;font-size:10pt}body{padding:0}.arrears-print-heading{display:block!important;text-align:center;margin:0 0 12px}.arrears-print-heading h2{margin:0;font-size:20pt}.arrears-print-heading h3{margin:3px 0;font-size:14pt}.arrears-print-heading p{margin:3px 0;font-size:10pt}.bar{display:none!important}.tablewrap{width:100%;overflow:visible!important}table{width:100%;border-collapse:collapse}th,td{font-family:"Noto Sans Bengali","Noto Sans Bengali UI",Arial,sans-serif;font-size:10pt;padding:8px 7px;border:1px solid #888;text-align:left}th{background:#edf2f7;-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid;page-break-inside:avoid}@page{size:A4 portrait;margin:15mm}@media print{html,body{margin:0!important;padding:0!important}body{font-size:10pt!important}}</style></head><body>'+report.outerHTML+'
+<style id="stc-monthly-statement-authoritative-fix-v3">
+/* Last-loaded monthly-only override: defeats earlier conflicting monthly CSS. */
+#reportOutput .stc-report-head{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 180px!important;
+ align-items:center!important;gap:12px!important;
+ background:linear-gradient(112deg,#edf7ff 0%,#d8ecfb 62%,#f8edcf 100%)!important;
+ border:1.5px solid #c99b37!important;border-bottom:3px solid #c99b37!important;
+ color:#183b58!important;box-shadow:none!important;
+}
+#reportOutput .stc-monthly-brand{
+ display:grid!important;grid-template-columns:130px minmax(0,1fr)!important;
+ align-items:center!important;gap:12px!important;min-width:0!important;width:100%!important;
+}
+#reportOutput .stc-monthly-brand img{
+ width:130px!important;height:86px!important;object-fit:contain!important;
+ object-position:center!important;background:#fff!important;border:1px solid #e3d4ad!important;
+ border-radius:5px!important;padding:2px!important;
+}
+#reportOutput .stc-monthly-brand>div{text-align:center!important;min-width:0!important}
+#reportOutput .stc-monthly-brand h2,#reportOutput .stc-monthly-brand p,
+#reportOutput .stc-monthly-brand p:last-child{
+ color:#164c78!important;-webkit-text-fill-color:#164c78!important;text-align:center!important;
+}
+#reportOutput .stc-report-tag{
+ display:block!important;width:100%!important;min-width:0!important;
+ background:#fff9e9!important;border:1px solid #c99b37!important;
+ color:#164c78!important;-webkit-text-fill-color:#164c78!important;text-align:center!important;
+ white-space:normal!important;line-height:1.5!important;
+}
+#reportOutput .stc-report-tag small{color:#425f75!important;-webkit-text-fill-color:#425f75!important}
+#reportOutput .stc-monthly-detail-multipage>h3{
+ display:block!important;position:static!important;float:none!important;clear:both!important;
+ text-align:left!important;margin:10px 0 6px!important;
+ break-after:avoid!important;page-break-after:avoid!important;
+}
+#reportOutput .stc-print-user{
+ position:static!important;left:auto!important;right:auto!important;bottom:auto!important;
+ display:block!important;box-sizing:border-box!important;margin:7px 0 3px!important;
+ padding:5px 8px!important;border:0!important;border-top:1px solid #c99b37!important;
+ background:#f4f9fd!important;color:#244b68!important;text-align:center!important;
+ font-size:9px!important;line-height:1.4!important;
+}
+@media(max-width:600px){
+ #reportOutput .stc-report-head{grid-template-columns:minmax(0,1fr) 112px!important;gap:6px!important}
+ #reportOutput .stc-monthly-brand{grid-template-columns:74px minmax(0,1fr)!important;gap:7px!important}
+ #reportOutput .stc-monthly-brand img{width:74px!important;height:54px!important}
+}
+@media print{
+ body.stc-print-monthly #reportOutput .stc-report-head{
+  display:grid!important;grid-template-columns:25mm minmax(0,1fr) 32mm!important;
+  align-items:center!important;gap:2mm!important;min-height:0!important;height:auto!important;
+  max-height:none!important;overflow:visible!important;position:static!important;
+  padding:1.5mm 2mm!important;margin:0 0 2mm!important;
+  background:linear-gradient(112deg,#edf7ff 0%,#d8ecfb 62%,#f8edcf 100%)!important;
+  border:1pt solid #c99b37!important;border-bottom:1.5pt solid #c99b37!important;
+  border-radius:1mm!important;box-shadow:none!important;
+  -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+ }
+ body.stc-print-monthly #reportOutput .stc-monthly-brand{
+  display:contents!important;
+ }
+ body.stc-print-monthly #reportOutput .stc-monthly-brand img{
+  grid-column:1!important;grid-row:1!important;width:23mm!important;height:15mm!important;
+  max-width:23mm!important;max-height:15mm!important;object-fit:contain!important;
+ }
+ body.stc-print-monthly #reportOutput .stc-monthly-brand>div{
+  grid-column:2!important;grid-row:1!important;text-align:center!important;min-width:0!important;
+ }
+ body.stc-print-monthly #reportOutput .stc-monthly-brand h2,
+ body.stc-print-monthly #reportOutput .stc-monthly-brand p,
+ body.stc-print-monthly #reportOutput .stc-monthly-brand p:last-child{
+  color:#164c78!important;-webkit-text-fill-color:#164c78!important;text-align:center!important;
+ }
+ body.stc-print-monthly #reportOutput .stc-report-tag{
+  grid-column:3!important;grid-row:1!important;width:100%!important;min-width:0!important;
+  background:#fff9e9!important;border:1px solid #c99b37!important;
+  color:#164c78!important;-webkit-text-fill-color:#164c78!important;
+  text-align:center!important;font-size:7pt!important;padding:1mm!important;
+ }
+ body.stc-print-monthly #reportOutput .stc-report-tag small{
+  color:#425f75!important;-webkit-text-fill-color:#425f75!important;
+ }
+ body.stc-print-monthly #reportOutput .stc-monthly-detail-multipage>h3{
+  display:block!important;position:static!important;margin:1.5mm 0 1mm!important;
+  break-after:avoid!important;page-break-after:avoid!important;
+ }
+ body.stc-print-monthly #reportOutput .stc-print-user{
+  position:fixed!important;left:10mm!important;right:10mm!important;bottom:4mm!important;
+  display:block!important;box-sizing:border-box!important;margin:0!important;
+  padding:1mm 2mm!important;border:0!important;border-top:.5pt solid #c99b37!important;
+  background:#fff!important;color:#244b68!important;text-align:center!important;
+  font-size:6.5pt!important;line-height:1.2!important;z-index:1000000!important;
+ }
+}
+</style>
+
+</body></html>';
   printWindow.document.open();
   printWindow.document.write(html);
   printWindow.document.close();
