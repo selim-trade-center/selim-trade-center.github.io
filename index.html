@@ -1591,7 +1591,7 @@ async function renderAnnualReport(){
  const cats=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+money(v)+'</td></tr>').join('')||'<tr><td colspan="2">কোনো এন্ট্রি নেই</td></tr>';
  const stamp=fmtDateTime(new Date());
  const logo=document.querySelector('.brand-logo')?.src||'';
- const head='<header class="annual-page-head"><div class="annual-logo">'+(logo?'<img src="'+logo+'" alt="STC logo">':'<b>STC</b>')+'<strong>SELIM</strong><small>TRADE CENTER</small></div><div class="annual-brand"><div class="annual-ornament">✧ ❖ ✧</div><b>সেলিম ট্রেড সেন্টার</b><span>আদালত সড়ক, খাগড়াছড়ি সদর, খাগড়াছড়ি-৪৪০০</span><span class="annual-email">✉ selimtradecenterinfo@gmail.com</span></div><div class="annual-report-meta"><b>বার্ষিক আর্থিক স্টেটমেন্ট</b><span>অর্থবছর: '+year+'</span><span>প্রস্তুতকারীর তথ্য: '+esc(stamp)+'</span></div></header>';
+ const head='<header class="annual-page-head"><div class="annual-logo">'+(logo?'<img src="'+logo+'" alt="STC logo">':'<b>STC</b>')+'<strong>SELIM</strong><small>TRADE CENTER</small></div><div class="annual-report-type"><b>বার্ষিক আর্থিক স্টেটমেন্ট</b><strong>অর্থবছর: '+year+'</strong><small>(০১ জানুয়ারি '+year+' থেকে ৩১ ডিসেম্বর '+year+')</small></div><div class="annual-brand"><div class="annual-ornament">✧ ❖ ✧</div><b>সেলিম ট্রেড সেন্টার</b><span>আদালত সড়ক, খাগড়াছড়ি সদর,</span><span>খাগড়াছড়ি-৪৪০০</span><span class="annual-email">✉ selimtradecenterinfo@gmail.com</span></div><div class="annual-report-meta"><span>▦ রিপোর্টের ধরন : বার্ষিক স্টেটমেন্ট</span><span>▦ রিপোর্ট তৈরির তারিখ : '+esc(fmtDate(new Date()))+'</span><span>◷ রিপোর্ট তৈরির সময় : '+esc(stamp)+'</span></div></header>';
  const sign=label=>'<div class="annual-sign"><div class="annual-sign-line"></div><b>'+label+'</b></div>';
  const signArea='<div class="annual-page-signatures">'+sign('প্রস্তুতকারী')+sign('হিসাবরক্ষক')+sign('অনুমোদনকারী')+'</div>';
  const detail=rows.map(p=>'<tr><td>'+esc(fmtDate(p.date))+'</td><td>'+esc(stcReportVoucherNo(p))+'</td><td>'+esc(p.note||shopName(p.shopId)||p.description||'—')+'</td><td class="num">'+(isExp(p)?'—':money(p.amount))+'</td><td class="num">'+(isExp(p)?money(p.amount):'—')+'</td><td class="num">'+money((isExp(p)?-1:1)*Number(p.amount||0))+'</td><td>'+esc(p.type||'অনির্ধারিত')+'</td></tr>');
@@ -1604,18 +1604,20 @@ async function renderAnnualReport(){
 #reportOutput{font-family:"Noto Sans Bengali","Noto Sans",Arial,sans-serif;color:#1b3047}
 .annual-page{box-sizing:border-box;width:100%;min-height:280mm;padding:3mm;display:flex;flex-direction:column;background:#fff;border:1.2px solid #b48b36;margin:0 auto 8mm;page-break-after:always;break-after:page;position:relative}
 .annual-page:last-child{page-break-after:auto;break-after:auto}
-.annual-page-head{display:grid;grid-template-columns:27% 43% 30%;align-items:stretch;gap:0;min-height:43mm;margin:0 0 3mm;padding:0;border:1.2px solid #c59b43;border-radius:3mm;overflow:hidden;background:linear-gradient(112deg,#102f49 0%,#075b91 58%,#0b3760 100%);color:#fff}
-.annual-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2mm;background:linear-gradient(145deg,#fff 0%,#f4f8fc 100%);border-right:2px solid #d5aa4f;text-align:center;color:#075a9b}
-.annual-logo img{display:block;max-width:25mm;max-height:23mm;object-fit:contain;margin:0 auto 1mm}
+.annual-page-head{display:grid;grid-template-columns:19% 15% 40% 26%;align-items:stretch;gap:0;min-height:39mm;margin:0 0 3mm;padding:0;border:1.2px solid #d6a62e;border-radius:3mm;overflow:hidden;background:linear-gradient(110deg,#eaf5ff 0%,#f7fbff 55%,#e7f2ff 100%);color:#142b48}
+.annual-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2mm;background:#fff;border-right:1.2px solid #d6a62e;text-align:center;color:#075a9b}
+.annual-logo img{display:block;max-width:34mm;max-height:25mm;object-fit:contain;margin:0 auto 1mm}
 .annual-logo b{font-size:22pt;font-weight:900}.annual-logo strong{font-size:19pt;line-height:1.05;color:#075a9b}.annual-logo small{font-size:8pt;font-weight:800;letter-spacing:.5px;color:#075a9b}
-.annual-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2mm 3mm;border-right:1px solid #d5b66d;min-width:0}
-.annual-ornament{color:#c49a3c;font-size:15pt;line-height:1;margin-bottom:1mm}
-.annual-brand b{font-size:19pt;line-height:1.2;font-weight:900;color:#ffe08a;text-shadow:0 1px 2px #071c35}
-.annual-brand span{font-size:8pt;line-height:1.3;color:#f4f7fb;margin-top:1mm}
-.annual-brand .annual-email{font-weight:800;color:#ffd36e}
-.annual-report-meta{display:flex;flex-direction:column;justify-content:center;gap:2mm;padding:2mm 3mm;background:linear-gradient(145deg,#0b4775,#102f49);text-align:left;min-width:0;border-left:2px solid #d5aa4f}
-.annual-report-meta b{font-size:10pt;color:#ffd36e;line-height:1.25}
-.annual-report-meta span{font-size:7.5pt;color:#f4f7fb;line-height:1.35;overflow-wrap:anywhere}
+.annual-report-type{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2mm;border-right:1.2px solid #d6a62e;min-width:0;color:#111}
+.annual-report-type b{font-size:11pt;line-height:1.3;font-weight:900}.annual-report-type strong{font-size:11pt;margin-top:2mm}.annual-report-type small{font-size:7pt;line-height:1.35;margin-top:1mm}
+.annual-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2mm 3mm;border-right:1.2px solid #d6a62e;min-width:0}
+.annual-ornament{color:#d49b12;font-size:15pt;line-height:1;margin-bottom:1mm}
+.annual-brand b{font-size:19pt;line-height:1.2;font-weight:900;color:#152a46;text-shadow:none}
+.annual-brand span{font-size:8pt;line-height:1.3;color:#172c45;margin-top:1mm}
+.annual-brand .annual-email{font-weight:800;color:#172c45}
+.annual-report-meta{display:flex;flex-direction:column;justify-content:center;gap:2mm;padding:2mm 3mm;background:transparent;text-align:left;min-width:0;border-left:0}
+.annual-report-meta b{font-size:10pt;color:#172c45;line-height:1.25}
+.annual-report-meta span{font-size:7.2pt;color:#172c45;line-height:1.35;overflow-wrap:anywhere}
 .annual-page-content{flex:1;min-height:0}
 .annual-page h3{font-size:10pt;color:#fff;background:linear-gradient(90deg,#087fc0,#07569b);border:0;border-radius:1.5mm;padding:1.5mm 2.5mm;margin:2mm 0}
 .annual-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-bottom:3mm}
