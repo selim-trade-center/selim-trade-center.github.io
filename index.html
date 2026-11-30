@@ -1573,7 +1573,7 @@ function renderReport(){
   <div class="print-signatures"><span>প্রস্তুতকারীর স্বাক্ষর</span><span>হিসাবরক্ষকের স্বাক্ষর</span><span>অনুমোদনকারীর স্বাক্ষর</span></div><div class="stc-print-user">প্রস্তুতকারীর নাম: <b>${reportUser.role==='admin'?'Admin':esc(reportUser.name||'—')}</b> · ${reportUser.role==='admin'?'':`User ID: ${esc(reportUser.uid||'—')} · `}পদবি: ${esc(reportUser.role||'—')} · তারিখ ও সময়: ${esc(created)}</div><div class="stc-meta">এই স্টেটমেন্ট Selim Trade Center Management System থেকে তৈরি। হিসাব যাচাই করে অনুমোদন করুন।</div>`;
 }
 
-async function printFinancialReport(period){
+async async function printFinancialReport(period){
  if(period==='year'){await renderAnnualReport();document.body.classList.add('stc-print-annual');}
  else{renderReport();document.body.classList.add('stc-print-monthly');}
  requestAnimationFrame(()=>window.print());
@@ -1596,12 +1596,69 @@ async function renderAnnualReport(){
  const signArea='<div class="annual-page-signatures">'+sign('প্রস্তুতকারীর স্বাক্ষর')+sign('হিসাবরক্ষকের স্বাক্ষর')+sign('অনুমোদনকারীর স্বাক্ষর')+'</div>';
  const footer=n=>'<footer class="annual-page-footer"><span>♙　প্রস্তুতকারী: '+esc(reportUserSafe.role==='admin'?'Admin':reportUserSafe.name||'—')+'</span><span>▦　তারিখ: '+esc(stamp.split(' ')[0]||stamp)+'</span><span>◷　সময়: '+esc(stamp.split(' ').slice(1).join(' ')||'')+'</span><b>পৃষ্ঠা: '+n+'</b></footer>';
  const detail=rows.map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(fmtDate(p.date))+'</td><td>'+esc(stcReportVoucherNo(p))+'</td><td>'+esc(p.note||shopName(p.shopId)||p.description||'—')+'</td><td class="num">'+(isExp(p)?'—':money(p.amount))+'</td><td class="num">'+(isExp(p)?money(p.amount):'—')+'</td><td class="num">'+money((isExp(p)?-1:1)*Number(p.amount||0))+'</td><td>'+esc(p.account==='bank'?'ব্যাংক':p.account==='cheque'?'চেক':'নগদ')+'</td></tr>');
- const chunks=[];for(let i=0;i<detail.length;i+=12)chunks.push(detail.slice(i,i+12));if(!chunks.length)chunks.push([]);
+ const chunks=[];for(let i=0;i<detail.length;i+=8)chunks.push(detail.slice(i,i+8));if(!chunks.length)chunks.push([]);
  const totalPages=1+chunks.length;
  const summary='<main class="annual-page-content annual-summary-content"><div class="annual-kpis"><div class="income"><small>মোট আয়</small><b>'+money(income)+'</b></div><div class="expense"><small>মোট ব্যয়</small><b>'+money(expense)+'</b></div><div class="net"><small>নিট উদ্বৃত্ত / ঘাটতি</small><b>'+money(income-expense)+'</b></div></div><div class="annual-summary-grid"><section><h3>আয়ের খাতভিত্তিক বিবরণ</h3><table><thead><tr><th>আয়ের খাত</th><th>টাকা</th></tr></thead><tbody>'+cats(incomeTypes)+'<tr class="total"><th>মোট আয়</th><th>'+money(income)+'</th></tr></tbody></table></section><section><h3>ব্যয়ের খাতভিত্তিক বিবরণ</h3><table><thead><tr><th>ব্যয়ের খাত</th><th>টাকা</th></tr></thead><tbody>'+cats(expenseTypes)+'<tr class="total"><th>মোট ব্যয়</th><th>'+money(expense)+'</th></tr></tbody></table></section></div><h3 class="wide-title">মাসওয়ারি আয়-ব্যয়ের বিবরণ</h3><table class="annual-months"><thead><tr><th>মাস</th><th>মোট আয়</th><th>মোট ব্যয়</th><th>নিট</th><th>লেনদেন সংখ্যা</th></tr></thead><tbody>'+monthRows+'</tbody><tfoot><tr class="total"><th>সর্বমোট</th><th>'+money(income)+'</th><th>'+money(expense)+'</th><th>'+money(income-expense)+'</th><th>'+rows.length+'</th></tr></tfoot></table></main>';
  const pages=['<article class="annual-page">'+head+summary+signArea+footer('১/'+totalPages)+'</article>'];
  chunks.forEach((part,i)=>{const body='<main class="annual-page-content annual-detail-content"><h3 class="wide-title">লেনদেনের বিস্তারিত বিবরণ (বছর: '+year+')</h3><table class="annual-transactions"><thead><tr><th>ক্রমিক নং</th><th>তারিখ</th><th>ভাউচার নং</th><th>বর্ণনা</th><th>আয়ের পরিমাণ (৳)</th><th>ব্যয়ের পরিমাণ (৳)</th><th>নিট পরিমাণ (৳)</th><th>মাধ্যম</th></tr></thead><tbody>'+(part.join('')||'<tr><td colspan="8">এই বছরে কোনো লেনদেন নেই</td></tr>')+'</tbody><tfoot><tr class="total"><th colspan="4">সর্বমোট</th><th>'+money(income)+'</th><th>'+money(expense)+'</th><th>'+money(income-expense)+'</th><th>—</th></tr></tfoot></table></main>';pages.push('<article class="annual-page">'+head+body+signArea+footer((i+2)+'/'+totalPages)+'</article>');});
- const css='<style id="stc-annual-paginated-final">#reportOutput{font-family:"Noto Sans Bengali","Noto Sans",Arial,sans-serif;color:#17365d}.annual-page{box-sizing:border-box;width:100%;min-height:280mm;padding:2.2mm;display:flex;flex-direction:column;background:#fff;border:2px solid #d5ad39;border-radius:2mm;margin:0 auto 8mm;page-break-after:always;break-after:page}.annual-page:last-child{page-break-after:auto;break-after:auto}.annual-page-head{display:grid;grid-template-columns:19% 15% 37% 29%;align-items:stretch;min-height:37mm;border:1px solid #d5ad39;border-radius:2mm;background:linear-gradient(110deg,#f7fbff,#e7f2fc);overflow:hidden;margin-bottom:2mm;color:#102f57}.annual-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid #d5ad39;padding:1mm}.annual-logo img{max-width:34mm;max-height:19mm;object-fit:contain}.annual-logo strong{font-size:9pt;line-height:1.05;text-align:center;color:#12418a}.annual-type{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-right:1px solid #d5ad39;padding:1mm;gap:1mm}.annual-type b{font-size:11pt;line-height:1.25;color:#111}.annual-type span{font-size:9pt;font-weight:700}.annual-type small{font-size:7pt;line-height:1.2}.annual-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1mm;border-right:1px solid #d5ad39;gap:1mm}.annual-brand b{font-size:21pt;color:#edc64e;text-shadow:-1px -1px #172f4b,1px 1px #172f4b,-1px 1px #172f4b,1px -1px #172f4b;white-space:nowrap}.annual-brand span{font-size:9pt;font-weight:700;color:#111;line-height:1.25}.annual-brand em{font-size:8pt;font-style:normal;color:#111}.annual-report-meta{display:flex;flex-direction:column;justify-content:center;gap:2mm;padding:2mm 1.5mm;font-size:7.2pt;font-weight:700;color:#182c43}.annual-page-content{flex:1;min-height:0}.annual-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;margin:1mm 0 2mm}.annual-kpis>div{border:1px solid #b7cbe3;border-radius:1.5mm;padding:2mm 3mm;text-align:center;background:#f8fbff}.annual-kpis small{display:block;font-size:9pt}.annual-kpis b{font-size:14pt}.annual-kpis .income{color:#153f91}.annual-kpis .expense{color:#d28b00;border-color:#e5c37c}.annual-kpis .net{color:#18753a;border-color:#9dc7a8}.annual-page h3{font-size:10pt;color:#fff;background:#124b98;border:1px solid #0b3e83;border-radius:1mm;padding:1.3mm 2mm;margin:1.5mm 0 0}.annual-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:2mm}.annual-page table{width:100%;border-collapse:collapse;margin:0 0 1.5mm}.annual-page th{background:#245da5;color:#fff;font-weight:700}.annual-page td,.annual-page th{border:1px solid #c4d1df;padding:1.15mm 1.4mm;font-size:7.5pt;line-height:1.15}.annual-page tbody tr:nth-child(even){background:#f0f5fb}.annual-page .total th,.annual-page tfoot th{background:#e8f0fa;color:#123f89;font-weight:800}.annual-page .num{text-align:right;white-space:nowrap}.annual-page .wide-title{margin-top:1.5mm}.annual-months td,.annual-months th{text-align:center}.annual-page-signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:auto;padding:2mm 5mm 1.5mm;break-inside:avoid;page-break-inside:avoid}.annual-sign{text-align:center;font-size:8pt;line-height:1.3;color:#111}.annual-sign-line{height:8mm;border-bottom:1px solid #27364a;margin-bottom:1mm}.annual-sign b{display:block}.annual-page-footer{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;align-items:center;gap:1mm;border:1px solid #b7cbe3;border-radius:1.5mm;background:#f4f8fd;padding:2mm 2.5mm;font-size:7.3pt;font-weight:700;color:#102f57}.annual-page-footer b{text-align:right}.annual-transactions th,.annual-transactions td{font-size:7.1pt;padding:1.5mm .8mm}.annual-transactions td:nth-child(1),.annual-transactions td:nth-child(2),.annual-transactions td:nth-child(3){white-space:nowrap}@media screen{.annual-page{max-width:210mm;box-shadow:0 2px 10px #0002}}@media print{@page{size:A4 portrait;margin:4mm}body.stc-print-annual #reports{position:static!important;left:auto!important;top:auto!important;width:100%!important;margin:0!important;padding:0!important}body.stc-print-annual #reportOutput{padding:0!important;margin:0!important;width:100%!important}body.stc-print-annual #reportOutput .annual-page{width:202mm!important;height:289mm!important;min-height:289mm!important;max-height:289mm!important;margin:0!important;padding:2.2mm!important;box-shadow:none!important;overflow:hidden!important;page-break-after:always!important;break-after:page!important}body.stc-print-annual #reportOutput .annual-page:last-child{page-break-after:auto!important;break-after:auto!important}body.stc-print-annual #reportOutput .annual-page-head,body.stc-print-annual #reportOutput .annual-page-signatures,body.stc-print-annual #reportOutput .annual-page-footer,body.stc-print-annual #reportOutput tr{break-inside:avoid!important;page-break-inside:avoid!important}body.stc-print-annual #reportOutput .annual-page-content{overflow:hidden!important}body.stc-print-annual #reportOutput th{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style>';
+ const css='<style id="stc-annual-paginated-final">
+#reportOutput{font-family:"Noto Sans Bengali","Noto Sans",Arial,sans-serif;color:#17365d}
+.annual-page{box-sizing:border-box;width:100%;min-height:280mm;padding:2.2mm;display:flex;flex-direction:column;background:#fff;border:2px solid #0b5d91;outline:1px solid #d5ad39;outline-offset:-4px;border-radius:2mm;margin:0 auto 8mm;page-break-after:always;break-after:page}
+.annual-page:last-child{page-break-after:auto;break-after:auto}
+.annual-page-head{position:relative;display:grid;grid-template-columns:19% 15% 37% 29%;align-items:stretch;min-height:39mm;border:1px solid #d5ad39;border-radius:2mm;background:linear-gradient(112deg,#087dc2 0%,#0065a9 48%,#003d79 100%);overflow:hidden;margin-bottom:2mm;color:#fff}
+.annual-page-head:before{content:"";position:absolute;left:-13mm;top:-18mm;width:75mm;height:78mm;border-radius:50%;background:linear-gradient(145deg,#fff 0%,#eaf5ff 80%);border:3px solid #e4b83f;box-shadow:8px 0 0 #0879bd;pointer-events:none}
+.annual-logo,.annual-type,.annual-brand,.annual-report-meta{position:relative;z-index:1}
+.annual-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid #d5ad39;padding:1mm;color:#12418a}
+.annual-logo img{max-width:32mm;max-height:20mm;object-fit:contain}
+.annual-logo strong{font-size:9pt;line-height:1.05;text-align:center;color:#12418a}
+.annual-type{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-right:1px solid #e0b548;padding:1mm;gap:1mm;color:#ffdc65}
+.annual-type b{font-size:11pt;line-height:1.25;color:#ffdc65;text-shadow:0 1px 2px #15395d}
+.annual-type span{font-size:9pt;font-weight:800;color:#fff}
+.annual-type small{font-size:7pt;line-height:1.2;color:#f4f8ff}
+.annual-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1mm;border-right:1px solid #e0b548;gap:1mm}
+.annual-brand b{font-size:21pt;color:#ffdc65;text-shadow:-1px -1px #172f4b,1px 1px #172f4b,-1px 1px #172f4b,1px -1px #172f4b;white-space:nowrap}
+.annual-brand span{font-size:9pt;font-weight:700;color:#fff;line-height:1.25}
+.annual-brand em{font-size:8pt;font-style:normal;color:#fff}
+.annual-report-meta{display:flex;flex-direction:column;justify-content:center;gap:2mm;padding:2mm 1.5mm;font-size:7.2pt;font-weight:700;color:#fff}
+.annual-report-meta span: first-letter{color:#ffdc65}
+.annual-page-content{flex:1;min-height:0}
+.annual-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;margin:1mm 0 2mm}
+.annual-kpis>div{border:1px solid #8cb8d4;border-radius:1.5mm;padding:2mm 3mm;text-align:center;background:#f4faff}
+.annual-kpis small{display:block;font-size:9pt}
+.annual-kpis b{font-size:14pt}
+.annual-kpis .income{color:#153f91}
+.annual-kpis .expense{color:#d28b00;border-color:#e5c37c;background:#fffdf5}
+.annual-kpis .net{color:#18753a;border-color:#9dc7a8;background:#f6fff7}
+.annual-page h3{font-size:10pt;color:#fff;background:linear-gradient(90deg,#087fc1,#07569c);border:1px solid #0b3e83;border-radius:1mm;padding:1.3mm 2mm;margin:1.5mm 0 0}
+.annual-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+.annual-page table{width:100%;border-collapse:collapse;margin:0 0 1.5mm}
+.annual-page th{background:#dceeff;color:#103e78;font-weight:800}
+.annual-page td,.annual-page th{border:1px solid #aebfd0;padding:1.15mm 1.4mm;font-size:7.5pt;line-height:1.15}
+.annual-page tbody tr:nth-child(even){background:#f2f7fc}
+.annual-page .total th,.annual-page tfoot th{background:#e5f1fc;color:#123f89;font-weight:800}
+.annual-page .num{text-align:right;white-space:nowrap}
+.annual-page .wide-title{margin-top:1.5mm}
+.annual-months td,.annual-months th{text-align:center}
+.annual-page-signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:auto;padding:2mm 5mm 1.5mm;break-inside:avoid;page-break-inside:avoid}
+.annual-sign{text-align:center;font-size:8pt;line-height:1.3;color:#111}
+.annual-sign-line{height:8mm;border-bottom:1px solid #27364a;margin-bottom:1mm}
+.annual-sign b{display:block}
+.annual-page-footer{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;align-items:center;gap:1mm;border:1px solid #cf7777;border-radius:1.5mm;background:#fff8f8;padding:2mm 2.5mm;font-size:7.3pt;font-weight:800;color:#b4232e}
+.annual-page-footer b{text-align:right;color:#b4232e}
+.annual-transactions th,.annual-transactions td{font-size:7.1pt;padding:1.5mm .8mm}
+.annual-transactions td:nth-child(1),.annual-transactions td:nth-child(2),.annual-transactions td:nth-child(3){white-space:nowrap}
+@media screen{.annual-page{max-width:210mm;box-shadow:0 2px 10px #0002}}
+@media print{
+@page{size:A4 portrait;margin:4mm}
+body.stc-print-annual #reports{position:static!important;left:auto!important;top:auto!important;width:100%!important;margin:0!important;padding:0!important}
+body.stc-print-annual #reportOutput{padding:0!important;margin:0!important;width:100%!important}
+body.stc-print-annual #reportOutput .annual-page{width:202mm!important;height:289mm!important;min-height:289mm!important;max-height:289mm!important;margin:0!important;padding:2.2mm!important;box-shadow:none!important;overflow:hidden!important;page-break-after:always!important;break-after:page!important}
+body.stc-print-annual #reportOutput .annual-page:last-child{page-break-after:auto!important;break-after:auto!important}
+body.stc-print-annual #reportOutput .annual-page-head,body.stc-print-annual #reportOutput .annual-page-signatures,body.stc-print-annual #reportOutput .annual-page-footer,body.stc-print-annual #reportOutput tr{break-inside:avoid!important;page-break-inside:avoid!important}
+body.stc-print-annual #reportOutput .annual-page-content{overflow:hidden!important}
+body.stc-print-annual #reportOutput th{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>'
  out.innerHTML=css+pages.join('');
 }
 function exportFinancialExcel(period){
