@@ -1596,7 +1596,7 @@ async function renderAnnualReport(){
  const income=incomeRows.reduce((n,p)=>n+Number(p.amount||0),0),expense=expenseRows.reduce((n,p)=>n+Number(p.amount||0),0);
  const incomeTypes={},expenseTypes={},groups={};
  rows.forEach(p=>{const m=(p.date||p.month||'').slice(0,7);if(m){(groups[m]??={income:0,expense:0,count:0})[isExp(p)?'expense':'income']+=Number(p.amount||0);groups[m].count++;}const target=isExp(p)?expenseTypes:incomeTypes,k=p.type||'অনির্ধারিত';target[k]=(target[k]||0)+Number(p.amount||0);});
- const who=signedInUser||{},prepared=who.username||who.userName||who.user_name||who.name||'Admin',now=new Date(),reportDate=fmtDate(now);
+ const who=signedInUser||{},prepared=who.role==='admin'?'Admin':([who.username,who.userName,who.user_name,who.name].find(v=>v&& !String(v).includes('@'))||'—'),now=new Date(),reportDate=fmtDate(now);
  const timeText=(()=>{let h=now.getHours(),ap=h>=12?'PM':'AM';h=h%12||12;return String(h).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+':'+String(now.getSeconds()).padStart(2,'0')+' '+ap;})();
  const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)]);
  const monthNames=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
@@ -2936,6 +2936,28 @@ button:focus-visible,input:focus,select:focus,textarea:focus{outline-color:#d9a4
  body.stc-print-annual #reportOutput .stc-annual-head .stc-annual-logo-img{
   height:100% !important;max-height:31mm !important;object-fit:contain !important;
  }
+}
+</style>
+
+<style id="stc-annual-heading-gold-footer-name-final">
+/* High-contrast gold annual heading and name-only footer. */
+#reportOutput .stc-annual-report-title b{
+ color:#ffdc78 !important;
+ text-shadow:0 1px 2px #061a34,0 0 1px #061a34 !important;
+ font-weight:900 !important;
+}
+#reportOutput .stc-annual-center>b{
+ color:#ffdc78 !important;
+ text-shadow:1px 2px 2px #061a34,-1px -1px 1px #061a34 !important;
+ font-weight:900 !important;
+}
+#reportOutput .stc-annual-report-title strong{
+ color:#f2c45b !important;
+ font-weight:800 !important;
+}
+#reportOutput .stc-annual-footer .stc-annual-username{
+ color:#805300 !important;
+ font-weight:900 !important;
 }
 </style>
 </body></html>
