@@ -10,7 +10,7 @@
   "icons": [
     {
       "src": "logo.webp",
-      "sizes": "512x341",
+      "sizes": "384x256",
       "type": "image/webp",
       "purpose": "any"
     }
