@@ -1582,7 +1582,7 @@ window.addEventListener('afterprint',()=>document.body.classList.remove('stc-pri
 function annualRows(year){return (db.payments||[]).filter(p=>(p.date||'').slice(0,4)===String(year)||(!p.date&&String(p.month||'').slice(0,4)===String(year))).filter(p=>(p.account!=='cheque'||p.chequeStatus==='cleared'));}
 async function renderAnnualReport(){
  const year=String(document.getElementById('reportYear')?.value||new Date().getFullYear()),out=document.getElementById('reportOutput');
- if(!/^\\d{4}$/.test(year)||+year<2000||+year>2100){out.innerHTML='<p class="notice">সঠিক বছর লিখুন।</p>';return;}
+ if(!/^\d{4}$/.test(year)||+year<2000||+year>2100){out.innerHTML='<p class="notice">সঠিক বছর লিখুন।</p>';return;}
  const rows=annualRows(year).slice().sort((a,b)=>(a.date||a.month||'').localeCompare(b.date||b.month||'')),isExp=p=>p.direction==='expense'||(!p.direction&&(p.type||'').includes('খরচ'));
  const income=rows.filter(p=>!isExp(p)).reduce((n,p)=>n+Number(p.amount||0),0),expense=rows.filter(isExp).reduce((n,p)=>n+Number(p.amount||0),0),incomeTypes={},expenseTypes={},groups={};
  rows.forEach(p=>{const m=(p.date||p.month||'').slice(0,7);if(m){(groups[m]??={income:0,expense:0,count:0})[isExp(p)?'expense':'income']+=Number(p.amount||0);groups[m].count++;}const t=isExp(p)?expenseTypes:incomeTypes,k=p.type||'অনির্ধারিত';t[k]=(t[k]||0)+Number(p.amount||0);});
