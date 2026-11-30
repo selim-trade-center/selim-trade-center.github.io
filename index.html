@@ -527,6 +527,56 @@ html, body, body *, input, select, textarea, button, option, table, th, td {
 }
 </style>
 
+<style id="stc-final-unified-statement-layout">
+/* Final shared print layout for separate monthly and annual statements. */
+@media print {
+  @page { size:A4 portrait; margin:8mm 9mm 10mm !important; }
+  body.stc-print-monthly #reportOutput .stc-kpis { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+  body.stc-print-monthly #reportOutput .stc-kpis .card:nth-child(4) { display:none !important; }
+  body.stc-print-monthly #reportOutput .stc-method-summary { display:none !important; }
+  body.stc-print-monthly #reportOutput .stc-report-head {
+    display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) !important;
+    align-items:center !important; gap:3mm !important; text-align:center !important;
+  }
+  body.stc-print-monthly #reportOutput .stc-report-head > div:first-child,
+  body.stc-print-monthly #reportOutput .stc-report-head > div:last-child { display:contents !important; }
+  body.stc-print-monthly #reportOutput .stc-report-head h2 { grid-column:2; grid-row:1; text-align:center !important; }
+  body.stc-print-monthly #reportOutput .stc-report-head .stc-contact-email { grid-column:2; grid-row:2; text-align:center !important; }
+  body.stc-print-monthly #reportOutput .stc-report-head p:first-of-type { grid-column:2; grid-row:3; text-align:center !important; }
+  body.stc-print-monthly #reportOutput .stc-report-head p:nth-of-type(2) { grid-column:1; grid-row:1 / span 2; text-align:left !important; font-weight:700 !important; }
+  body.stc-print-monthly #reportOutput .stc-report-head .stc-report-tag { grid-column:3; grid-row:1 / span 3; text-align:right !important; min-width:0 !important; }
+  body.stc-print-monthly #reportOutput .stc-monthly-repeat-brand { display:none !important; }
+
+  body.stc-print-annual #reportOutput .annual-method-summary > div:first-child { display:none !important; }
+  body.stc-print-annual #reportOutput .annual-method-summary > div:last-child { grid-column:1 / -1 !important; }
+  body.stc-print-annual #reportOutput .annual-head {
+    display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) !important;
+    align-items:center !important; gap:2mm !important; text-align:center !important;
+  }
+  body.stc-print-annual #reportOutput .annual-head h2 { grid-column:2; grid-row:1; text-align:center !important; }
+  body.stc-print-annual #reportOutput .annual-head .stc-contact-email { grid-column:2; grid-row:2; text-align:center !important; }
+  body.stc-print-annual #reportOutput .annual-head p:first-of-type { grid-column:2; grid-row:3; text-align:center !important; }
+  body.stc-print-annual #reportOutput .annual-head p:nth-of-type(2) { grid-column:1; grid-row:1 / span 2; text-align:left !important; font-weight:700 !important; }
+  body.stc-print-annual #reportOutput .annual-head small { grid-column:3; grid-row:1 / span 3; text-align:right !important; }
+  body.stc-print-annual #reportOutput table.annual-detail-multipage .annual-repeat-brand th {
+    display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) !important;
+    align-items:center !important; gap:1mm !important; text-align:center !important;
+  }
+  body.stc-print-annual #reportOutput .annual-repeat-title { grid-column:2; grid-row:1; text-align:center !important; }
+  body.stc-print-annual #reportOutput .annual-repeat-email { grid-column:2; grid-row:2; text-align:center !important; }
+  body.stc-print-annual #reportOutput .annual-repeat-sub:nth-of-type(2) { grid-column:2; grid-row:3; text-align:center !important; }
+  body.stc-print-annual #reportOutput .annual-repeat-sub:nth-of-type(3) { grid-column:1; grid-row:1 / span 2; text-align:left !important; }
+  body.stc-print-annual #reportOutput .annual-repeat-sub:nth-of-type(4) { grid-column:3; grid-row:1 / span 3; text-align:right !important; }
+  body.stc-print-monthly #reportOutput .stc-report-head,
+  body.stc-print-annual #reportOutput .annual-head {
+    border:0 !important; border-bottom:2pt solid #d4ad63 !important; border-radius:0 !important;
+    background:linear-gradient(112deg,#102f49 0%,#176078 68%,#b78b43 145%) !important;
+    color:#fff !important; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;
+  }
+  body.stc-print-monthly #reportOutput .stc-report-head h2,
+  body.stc-print-annual #reportOutput .annual-head h2 { color:#fff !important; }
+}
+</style>
 </head>
 <body>
 <script id="stc-custom-alert-early-init">
