@@ -1602,7 +1602,7 @@ async function renderAnnualReport(){
  const probe=document.createElement('div');probe.className='annual-measure';
  const headerRows='<tr><th>তারিখ</th><th>ভাউচার নম্বর</th><th>বিবরণ</th><th>আয়</th><th>ব্যয়</th><th>নিট</th><th>খাত</th></tr>';
  const measureBody=detail.join('')||'<tr><td colspan="7">এই বছরে কোনো লেনদেন নেই</td></tr>';
- probe.innerHTML=head+signArea+footer('999/999')+'<h3>বিস্তারিত লেনদেন</h3><table class="annual-transactions"><thead>'+headerRows+'</thead><tbody>'+measureBody+'</tbody></table>';
+ probe.innerHTML='<article class="annual-page">'+head+signArea+footer('999/999')+'<h3>বিস্তারিত লেনদেন</h3><table class="annual-transactions"><thead>'+headerRows+'</thead><tbody>'+measureBody+'</tbody></table></article>';
  document.body.appendChild(probe);
  const pxPerMm=3.779527559,pagePx=289*pxPerMm,paddingPx=6*pxPerMm;
  const headPx=probe.querySelector('.annual-page-head').getBoundingClientRect().height;
