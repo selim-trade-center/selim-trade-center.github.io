@@ -981,50 +981,6 @@ function printDashboardArrears(){
   report.querySelectorAll('.no-print,button').forEach(el=>el.remove());
   report.querySelectorAll('.arrears-print-heading').forEach(el=>el.style.display='block');
   const html='<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>দোকান বকেয়া তালিকা</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}html,body{margin:0;padding:0;color:#111;background:#fff;font-family:"Noto Sans Bengali","Noto Sans Bengali UI",Arial,sans-serif;font-size:10pt}body{padding:0}.arrears-print-heading{display:block!important;text-align:center;margin:0 0 12px}.arrears-print-heading h2{margin:0;font-size:20pt}.arrears-print-heading h3{margin:3px 0;font-size:14pt}.arrears-print-heading p{margin:3px 0;font-size:10pt}.bar{display:none!important}.tablewrap{width:100%;overflow:visible!important}table{width:100%;border-collapse:collapse}th,td{font-family:"Noto Sans Bengali","Noto Sans Bengali UI",Arial,sans-serif;font-size:10pt;padding:8px 7px;border:1px solid #888;text-align:left}th{background:#edf2f7;-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid;page-break-inside:avoid}@page{size:A4 portrait;margin:15mm}@media print{html,body{margin:0!important;padding:0!important}body{font-size:10pt!important}}</style></head><body>'+report.outerHTML+'
-<style id="stc-red-navy-gold-brand-final">
-/* Selim Trade Center official red + navy + gold brand palette.
-   This layer changes brand colors only; statement and receipt geometry remains intact. */
-:root{
- --navy:#0b1d38 !important; --navy2:#17365d !important;
- --teal:#b51226 !important; --teal2:#d51d32 !important;
- --gold:#d9a441 !important; --bg:#f4f6fa !important;
- --ink:#17263d !important; --muted:#66758b !important;
- --line:#e3e7ee !important;
-}
-body{background:#f4f6fa !important;color:#17263d}
-header{background:linear-gradient(105deg,#081a34 0%,#15365f 70%,#a90e22 100%) !important;color:#fff !important;border-bottom:3px solid #d9a441 !important}
-header h1,header p,header .user-chip{color:#fff !important}
-header .user-chip button{background:#b51226 !important;color:#fff !important;border:1px solid #d9a441 !important}
-.login-screen{background:linear-gradient(135deg,#081a34 0%,#15365f 58%,#b51226 100%) !important}
-.login-card{border:2px solid #d9a441 !important}
-.login-brand .mark{background:linear-gradient(135deg,#b51226,#e0ad43) !important;color:#fff !important;border:1px solid #fff2}
-.sidebar-brand{background:linear-gradient(180deg,#0b1d38,#17365d) !important}
-.sidebar-mark{background:linear-gradient(145deg,#b51226,#e0ad43) !important;color:#fff !important;border:1px solid #f4d17b}
-nav button.active,nav button[aria-current="page"]{background:linear-gradient(100deg,#a90e22,#d51d32) !important;color:#fff !important;border-color:#d9a441 !important}
-button:not(.user-chip button),.btn,.primary-btn{--btn-brand:#b51226}
-button[type="submit"],#loginForm button,.btn-primary{background:linear-gradient(100deg,#a90e22,#d51d32) !important;color:#fff !important;border:1px solid #d9a441 !important}
-button:focus-visible,input:focus,select:focus,textarea:focus{outline-color:#d9a441 !important}
-.panel .card,.card,.stat-card{border-color:#e4e8ef}
-#reportOutput .stc-annual-head{border-color:#b51226 !important;border-bottom-color:#d9a441 !important;background:linear-gradient(105deg,#fff 0%,#fffaf0 100%) !important;color:#0b1d38 !important}
-#reportOutput .stc-annual-logo{border-color:#d9a441 !important}
-#reportOutput .stc-annual-report-title b{color:#b51226 !important}
-#reportOutput .stc-annual-report-title strong{color:#a7781d !important}
-#reportOutput .stc-annual-center b{color:#b51226 !important}
-#reportOutput table thead th{background:#0b1d38 !important;color:#fff !important;border-color:#d9a441 !important}
-#reportOutput table tfoot td{background:#fff5df !important;border-color:#d9a441 !important;color:#0b1d38 !important}
-#reportOutput .stc-monthly-title,#reportOutput .monthly-title{color:#b51226 !important;border-color:#d9a441 !important}
-.receipt{border-color:#b51226 !important}
-.receipt .heading{background:#0b1d38 !important;color:#fff !important;border-bottom:2px solid #d9a441 !important}
-.receipt .heading b{background:#b51226 !important;color:#fff !important}
-.receipt footer{background:#0b1d38 !important;border-top:2px solid #d9a441 !important;color:#fff !important}
-.receipt .customer footer,.customer footer{background:#b51226 !important;color:#fff !important}
-.receipt .brand-logo,.stc-annual-logo-img{object-fit:contain !important}
-@media print{
- #reportOutput table thead th{background:#0b1d38 !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .receipt .heading,.receipt footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-</style>
-
 </body></html>';
   printWindow.document.open();
   printWindow.document.write(html);
@@ -2865,4 +2821,49 @@ body.stc-print-annual #reportOutput, body.stc-print-annual #reportOutput * {
   body.stc-print-annual #reportOutput .annual-meta { display:none !important; }
 }
 </style>
+<style id="stc-red-navy-gold-brand-final">
+/* Selim Trade Center official red + navy + gold brand palette.
+   This layer changes brand colors only; statement and receipt geometry remains intact. */
+:root{
+ --navy:#0b1d38 !important; --navy2:#17365d !important;
+ --teal:#b51226 !important; --teal2:#d51d32 !important;
+ --gold:#d9a441 !important; --bg:#f4f6fa !important;
+ --ink:#17263d !important; --muted:#66758b !important;
+ --line:#e3e7ee !important;
+}
+body{background:#f4f6fa !important;color:#17263d}
+header{background:linear-gradient(105deg,#081a34 0%,#15365f 70%,#a90e22 100%) !important;color:#fff !important;border-bottom:3px solid #d9a441 !important}
+header h1,header p,header .user-chip{color:#fff !important}
+header .user-chip button{background:#b51226 !important;color:#fff !important;border:1px solid #d9a441 !important}
+.login-screen{background:linear-gradient(135deg,#081a34 0%,#15365f 58%,#b51226 100%) !important}
+.login-card{border:2px solid #d9a441 !important}
+.login-brand .mark{background:linear-gradient(135deg,#b51226,#e0ad43) !important;color:#fff !important;border:1px solid #fff2}
+.sidebar-brand{background:linear-gradient(180deg,#0b1d38,#17365d) !important}
+.sidebar-mark{background:linear-gradient(145deg,#b51226,#e0ad43) !important;color:#fff !important;border:1px solid #f4d17b}
+nav button.active,nav button[aria-current="page"]{background:linear-gradient(100deg,#a90e22,#d51d32) !important;color:#fff !important;border-color:#d9a441 !important}
+button:not(.user-chip button),.btn,.primary-btn{--btn-brand:#b51226}
+button[type="submit"],#loginForm button,.btn-primary{background:linear-gradient(100deg,#a90e22,#d51d32) !important;color:#fff !important;border:1px solid #d9a441 !important}
+button:focus-visible,input:focus,select:focus,textarea:focus{outline-color:#d9a441 !important}
+.panel .card,.card,.stat-card{border-color:#e4e8ef}
+#reportOutput .stc-annual-head{border-color:#b51226 !important;border-bottom-color:#d9a441 !important;background:linear-gradient(105deg,#fff 0%,#fffaf0 100%) !important;color:#0b1d38 !important}
+#reportOutput .stc-annual-logo{border-color:#d9a441 !important}
+#reportOutput .stc-annual-report-title b{color:#b51226 !important}
+#reportOutput .stc-annual-report-title strong{color:#a7781d !important}
+#reportOutput .stc-annual-center b{color:#b51226 !important}
+#reportOutput table thead th{background:#0b1d38 !important;color:#fff !important;border-color:#d9a441 !important}
+#reportOutput table tfoot td{background:#fff5df !important;border-color:#d9a441 !important;color:#0b1d38 !important}
+#reportOutput .stc-monthly-title,#reportOutput .monthly-title{color:#b51226 !important;border-color:#d9a441 !important}
+.receipt{border-color:#b51226 !important}
+.receipt .heading{background:#0b1d38 !important;color:#fff !important;border-bottom:2px solid #d9a441 !important}
+.receipt .heading b{background:#b51226 !important;color:#fff !important}
+.receipt footer{background:#0b1d38 !important;border-top:2px solid #d9a441 !important;color:#fff !important}
+.receipt .customer footer,.customer footer{background:#b51226 !important;color:#fff !important}
+.receipt .brand-logo,.stc-annual-logo-img{object-fit:contain !important}
+@media print{
+ #reportOutput table thead th{background:#0b1d38 !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .receipt .heading,.receipt footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+
+
 </body></html>
