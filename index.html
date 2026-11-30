@@ -2960,4 +2960,55 @@ button:focus-visible,input:focus,select:focus,textarea:focus{outline-color:#d9a4
  font-weight:900 !important;
 }
 </style>
+
+<style id="stc-statement-voucher-logo-enhancement">
+/* Make the original STC mark vivid, premium and clearly visible on printed documents. */
+#reportOutput img[src="logo.svg"],
+#reportOutput .stc-annual-logo-img{
+  object-fit:contain !important;
+  filter:none !important;
+  background:linear-gradient(145deg,#ffffff 0%,#fffaf0 100%) !important;
+  border:1.15mm solid #d6a43a !important;
+  border-radius:3mm !important;
+  padding:1.2mm !important;
+  box-shadow:0 1.2mm 2.2mm rgba(8,27,54,.22),inset 0 0 0 .35mm #fff !important;
+  box-sizing:border-box !important;
+}
+#reportOutput .stc-annual-logo{
+  background:linear-gradient(145deg,#fffdf8,#f4e7c7) !important;
+  border-right:1px solid #d6a43a !important;
+  padding:1.5mm !important;
+}
+#reportOutput .stc-annual-logo-img{
+  max-width:100% !important;
+  max-height:31mm !important;
+}
+.receipt .brand-logo{
+  object-fit:contain !important;
+  filter:none !important;
+  background:linear-gradient(145deg,#fff,#fff8e8) !important;
+  border:1mm solid #d6a43a !important;
+  border-radius:2.5mm !important;
+  padding:1mm !important;
+  box-shadow:0 1mm 2mm rgba(8,27,54,.25),inset 0 0 0 .3mm #fff !important;
+  box-sizing:border-box !important;
+}
+.receipt .building-photo{
+  object-fit:contain !important;
+  background:linear-gradient(145deg,#fff,#fff8e8) !important;
+  border:1mm solid #d6a43a !important;
+  border-radius:2.5mm !important;
+  padding:.8mm !important;
+  box-shadow:0 1mm 2mm rgba(8,27,54,.2) !important;
+  box-sizing:border-box !important;
+}
+@media print{
+ #reportOutput img[src="logo.svg"],#reportOutput .stc-annual-logo-img,
+ .receipt .brand-logo,.receipt .building-photo{
+  -webkit-print-color-adjust:exact !important;
+  print-color-adjust:exact !important;
+  filter:none !important;
+ }
+}
+</style>
 </body></html>
