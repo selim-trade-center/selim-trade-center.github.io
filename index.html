@@ -574,7 +574,7 @@ html, body, body *, input, select, textarea, button, option, table, th, td {
     <form id="loginForm">
       <label>ইউজারনেম</label><input id="loginUser" type="text" autocomplete="username" placeholder="আপনার নির্ধারিত ইউজারনেম লিখুন" required>
       <label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড" required>
-      <button type="submit" style="width:100%;margin-top:16px">লগইন করুন</button>
+      <button id="stcLoginButton" type="button" style="width:100%;margin-top:16px">লগইন করুন</button>
       <div id="loginError" class="login-error">ইউজারনেম অথবা পাসওয়ার্ড সঠিক নয়।</div>
     </form>
     <p style="font-size:12px;color:#718096;margin:18px 0 0">আপনার নির্ধারিত ইউজারনেম ও পাসওয়ার্ড দিয়ে লগইন করুন।</p>
@@ -737,51 +737,49 @@ html, body, body *, input, select, textarea, button, option, table, th, td {
 (function bindEarlyLogin(){
   const form = document.getElementById('loginForm');
   if (!form) return;
-  form.addEventListener('submit', async function(event){
-    event.preventDefault();
+  const button = form.querySelector('#stcLoginButton');
+  let busy = false;
+  async function runLogin(event){
+    if(event) event.preventDefault();
+    if(busy) return;
     const errorBox = document.getElementById('loginError');
-    const button = form.querySelector('button[type="submit"]');
     const loginName = document.getElementById('loginUser')?.value.trim() || '';
-    const email = window.stcUsernameToEmail ? window.stcUsernameToEmail(loginName) : '';
     const password = document.getElementById('loginPass')?.value || '';
-    if (errorBox) { errorBox.style.display = 'none'; errorBox.textContent = ''; }
-    if (!email) {
-      if (errorBox) {
-        errorBox.textContent = 'ইমেইল নয়, আপনার নির্ধারিত ইউজারনেম দিয়ে লগইন করুন।';
-        errorBox.style.display = 'block';
-      }
+    if(errorBox){errorBox.style.display='none';errorBox.textContent='';}
+    if(!loginName || !password){
+      if(errorBox){errorBox.textContent='ইউজারনেম ও পাসওয়ার্ড—দুটিই লিখুন।';errorBox.style.display='block';}
       return;
     }
-    if (!window.stcFirebaseAuth) {
-      if (errorBox) {
-        errorBox.textContent = 'Firebase চালু হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে পেজ Reload করুন।';
-        errorBox.style.display = 'block';
-      }
+    const email = window.stcUsernameToEmail ? window.stcUsernameToEmail(loginName) : '';
+    if(!email){
+      if(errorBox){errorBox.textContent='আপনার নির্ধারিত ইউজারনেম দিয়ে লগইন করুন।';errorBox.style.display='block';}
       return;
     }
-    window.stcLoginInProgress = true;
-    window.stcLoginAttempted = true;
-    if (button) { button.disabled = true; button.textContent = 'লগইন হচ্ছে…'; }
-    try {
-      // Avoid leaving the button stuck forever if the browser cannot complete the Auth request.
+    if(!window.stcFirebaseAuth){
+      if(errorBox){errorBox.textContent='Firebase চালু হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে Reload করুন।';errorBox.style.display='block';}
+      return;
+    }
+    busy=true;window.stcLoginInProgress=true;window.stcLoginAttempted=true;
+    if(button){button.disabled=true;button.textContent='লগইন হচ্ছে…';}
+    try{
       await Promise.race([
-        window.stcFirebaseAuth.signInWithEmailAndPassword(email, password),
-        new Promise((_, reject) => setTimeout(() => reject(new Error('Firebase থেকে ১০ সেকেন্ডেও উত্তর আসেনি। নেটওয়ার্ক বা Authorized Domain পরীক্ষা করুন।')), 10000))
+        window.stcFirebaseAuth.signInWithEmailAndPassword(email,password),
+        new Promise((_,reject)=>setTimeout(()=>reject(new Error('Firebase থেকে ১০ সেকেন্ডেও উত্তর আসেনি। নেটওয়ার্ক বা Authorized Domain পরীক্ষা করুন।')),10000))
       ]);
-    } catch (error) {
-      console.error('Firebase login error:', error);
-      const errorCode = error && (error.code || error.name) ? (error.code || error.name) : 'unknown-error';
-      const errorMessage = error && error.message ? error.message : 'কোনো বিস্তারিত বার্তা পাওয়া যায়নি';
-      let message = 'Firebase Error Code: ' + errorCode + ' — ' + errorMessage;
-      if (error && error.code === 'auth/unauthorized-domain') message = 'এই ওয়েব ঠিকানা Firebase Authorized domains-এ যোগ করা নেই।';
-      else if (error && error.code === 'auth/network-request-failed') message = 'ইন্টারনেট সংযোগ নেই অথবা Firebase সার্ভারে পৌঁছানো যাচ্ছে না।';
-      else if (error && (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found')) message = 'ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।';
-      if (errorBox) { errorBox.textContent = message; errorBox.style.display = 'block'; }
-    } finally {
-      window.stcLoginInProgress = false;
-      if (button) { button.disabled = false; button.textContent = 'লগইন করুন'; }
+    }catch(error){
+      console.error('Firebase login error:',error);
+      let message='Firebase Error: '+(error.code||error.name||'unknown')+' — '+(error.message||'বিস্তারিত পাওয়া যায়নি');
+      if(error.code==='auth/unauthorized-domain')message='এই ওয়েব ঠিকানাটি Firebase Authorized domains-এ যোগ করা নেই।';
+      else if(error.code==='auth/network-request-failed')message='ইন্টারনেট সংযোগ নেই অথবা Firebase সার্ভারে পৌঁছানো যাচ্ছে না।';
+      else if(['auth/invalid-credential','auth/wrong-password','auth/user-not-found'].includes(error.code))message='ইউজারনেম অথবা পাসওয়ার্ড সঠিক নয়।';
+      if(errorBox){errorBox.textContent=message;errorBox.style.display='block';}
+    }finally{
+      busy=false;window.stcLoginInProgress=false;
+      if(button){button.disabled=false;button.textContent='লগইন করুন';}
     }
-  });
+  }
+  if(button) button.addEventListener('click',runLogin);
+  form.addEventListener('submit',runLogin);
 })();
 
 // Capture failed external script downloads (these do not bubble as normal errors).
