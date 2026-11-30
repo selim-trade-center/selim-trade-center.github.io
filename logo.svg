@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<title id="title">Selim Trade Center STC Logo</title><desc id="desc">Red, navy and gold Selim Trade Center logo with a commercial building.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#d99b24"/><stop offset="1" stop-color="#8d5b08"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff3434"/><stop offset="1" stop-color="#a90012"/></linearGradient>
+ <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#173c68"/><stop offset="1" stop-color="#06172f"/></linearGradient>
+</defs>
+<g transform="translate(30 24)">
+ <path d="M34 330V145l95-57v242H34zm112 0V32l94-25v323h-94zm111 0V111l64-38v257h-64z" fill="url(#navy)" stroke="url(#gold)" stroke-width="9"/>
+ <path d="M51 158l62-37v209H51zm111-94l59-16v282h-59zm111 65l30-18v219h-30z" fill="#0d2948" stroke="#d8e7f6" stroke-width="5"/>
+ <g stroke="#55a6d9" stroke-width="5"><path d="M65 178v125m25-140v140m25-155v155M177 91v226m34-235v235m35 0V126m25-22v218"/></g>
+ <path d="M26 333h330l-23 24H12z" fill="url(#gold)"/><path d="M47 330v-48h275v48" fill="#102b4d" stroke="#e6b74f" stroke-width="5"/>
+ <g fill="#f7c75e"><rect x="60" y="294" width="28" height="32"/><rect x="100" y="294" width="28" height="32"/><rect x="140" y="294" width="28" height="32"/><rect x="180" y="294" width="28" height="32"/><rect x="220" y="294" width="28" height="32"/><rect x="260" y="294" width="28" height="32"/></g>
+</g>
+<g transform="translate(395 28)">
+ <text x="0" y="280" font-family="Arial,sans-serif" font-size="285" font-weight="900" letter-spacing="-22" fill="url(#red)" stroke="#7d0912" stroke-width="3">S</text>
+ <text x="170" y="280" font-family="Arial,sans-serif" font-size="285" font-weight="900" fill="url(#gold)" stroke="#9a650e" stroke-width="3">T</text>
+ <text x="345" y="280" font-family="Arial,sans-serif" font-size="285" font-weight="900" fill="url(#red)" stroke="#7d0912" stroke-width="3">C</text>
+ <path d="M128 58C310 -30 625 -30 720 80C810 185 640 278 492 304" fill="none" stroke="url(#gold)" stroke-width="20" stroke-linecap="round"/>
+ <path d="M150 75C340 -4 615 8 686 93" fill="none" stroke="#c91424" stroke-width="8" stroke-linecap="round"/>
+</g>
+<text x="600" y="430" text-anchor="middle" font-family="Arial,sans-serif" font-size="92" font-weight="900" letter-spacing="8" fill="url(#red)">SELIM</text>
+<path d="M290 450H910" stroke="url(#gold)" stroke-width="6"/>
+<text x="600" y="505" text-anchor="middle" font-family="Arial,sans-serif" font-size="47" font-weight="700" letter-spacing="14" fill="#102b4d">TRADE CENTER</text>
+<rect x="175" y="530" width="850" height="62" rx="31" fill="url(#navy)" stroke="url(#gold)" stroke-width="4"/>
+<text x="600" y="575" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="43" font-weight="700" fill="#f4c45a">সেলিম ট্রেড সেন্টার</text>
+</svg>
