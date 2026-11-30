@@ -572,10 +572,10 @@ html, body, body *, input, select, textarea, button, option, table, th, td {
       <p>Management System · Account Login</p>
     </div>
     <form id="loginForm">
-      <label>ইউজারনেম</label><input id="loginUser" type="text" autocomplete="username" placeholder="যেমন: ইউজার ০০১" required>
+      <label>ইউজারনেম</label><input id="loginUser" type="text" autocomplete="username" placeholder="আপনার নির্ধারিত ইউজারনেম লিখুন" required>
       <label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড" required>
       <button type="submit" style="width:100%;margin-top:16px">লগইন করুন</button>
-      <div id="loginError" class="login-error">ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।</div>
+      <div id="loginError" class="login-error">ইউজারনেম অথবা পাসওয়ার্ড সঠিক নয়।</div>
     </form>
     <p style="font-size:12px;color:#718096;margin:18px 0 0">আপনার নির্ধারিত ইউজারনেম ও পাসওয়ার্ড দিয়ে লগইন করুন।</p>
   </div>
@@ -742,9 +742,16 @@ html, body, body *, input, select, textarea, button, option, table, th, td {
     const errorBox = document.getElementById('loginError');
     const button = form.querySelector('button[type="submit"]');
     const loginName = document.getElementById('loginUser')?.value.trim() || '';
-    const email = window.stcUsernameToEmail ? window.stcUsernameToEmail(loginName) : loginName;
+    const email = window.stcUsernameToEmail ? window.stcUsernameToEmail(loginName) : '';
     const password = document.getElementById('loginPass')?.value || '';
     if (errorBox) { errorBox.style.display = 'none'; errorBox.textContent = ''; }
+    if (!email) {
+      if (errorBox) {
+        errorBox.textContent = 'ইমেইল নয়, আপনার নির্ধারিত ইউজারনেম দিয়ে লগইন করুন।';
+        errorBox.style.display = 'block';
+      }
+      return;
+    }
     if (!window.stcFirebaseAuth) {
       if (errorBox) {
         errorBox.textContent = 'Firebase চালু হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে পেজ Reload করুন।';
@@ -820,9 +827,10 @@ window.addEventListener('unhandledrejection', function(event){
 // Username login uses a private synthetic email address; no staff email inbox is needed.
 window.stcUsernameToEmail = function(value){
   const raw=String(value||'').trim();
-  if(raw.includes('@')) return raw; // Keep the existing Admin email login working.
+  // Staff and Admin must sign in with their assigned username, never an email address.
+  if(!raw || raw.includes('@')) return '';
   const digits={'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
-  let key=String(value||'').trim().toLowerCase().replace(/[০-৯]/g,d=>digits[d]).replace(/ইউজার/g,'user').replace(/[^a-z0-9]/g,'');
+  let key=raw.toLowerCase().replace(/[০-৯]/g,d=>digits[d]).replace(/ইউজার/g,'user').replace(/[^a-z0-9]/g,'');
   return key ? key+'@stc-login.example' : '';
 };
 
@@ -2873,5 +2881,61 @@ button:focus-visible,input:focus,select:focus,textarea:focus{outline-color:#d9a4
 .sidebar-mark{overflow:hidden;padding:0 !important}
 .sidebar-mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:13px}
 @media(max-width:600px){.app-header-brand img{width:76px;height:43px}.app-header-brand{gap:8px}}
+</style>
+
+<style id="stc-annual-logo-title-spacing-fix">
+/* Keep the annual statement title beside (not on top of) the logo. */
+#reportOutput .stc-annual-head .stc-annual-brand{
+  display:grid !important;
+  grid-template-columns:minmax(0,46%) minmax(0,54%) !important;
+  grid-template-rows:minmax(0,1fr) !important;
+  grid-auto-flow:column !important;
+  align-items:stretch !important;
+  min-width:0 !important;
+  overflow:hidden !important;
+}
+#reportOutput .stc-annual-head .stc-annual-logo,
+#reportOutput .stc-annual-head .stc-annual-report-title{
+  grid-row:1 !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  height:100% !important;
+  box-sizing:border-box !important;
+  overflow:hidden !important;
+}
+#reportOutput .stc-annual-head .stc-annual-logo{grid-column:1 !important}
+#reportOutput .stc-annual-head .stc-annual-report-title{
+  grid-column:2 !important;
+  position:relative !important;
+  z-index:2 !important;
+  padding:1.5mm 1mm !important;
+  overflow-wrap:anywhere !important;
+}
+#reportOutput .stc-annual-head .stc-annual-logo-img{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-height:31mm !important;
+  object-fit:contain !important;
+}
+#reportOutput .stc-annual-head .stc-annual-report-title b{
+  font-size:9pt !important;
+  line-height:1.3 !important;
+  white-space:normal !important;
+}
+@media print{
+ body.stc-print-annual #reportOutput .stc-annual-head .stc-annual-brand{
+  grid-template-columns:minmax(0,46%) minmax(0,54%) !important;
+  grid-template-rows:minmax(0,1fr) !important;
+  grid-auto-flow:column !important;
+ }
+ body.stc-print-annual #reportOutput .stc-annual-head .stc-annual-logo,
+ body.stc-print-annual #reportOutput .stc-annual-head .stc-annual-report-title{
+  grid-row:1 !important;height:100% !important;min-height:0 !important;
+ }
+ body.stc-print-annual #reportOutput .stc-annual-head .stc-annual-logo-img{
+  height:100% !important;max-height:31mm !important;object-fit:contain !important;
+ }
+}
 </style>
 </body></html>
