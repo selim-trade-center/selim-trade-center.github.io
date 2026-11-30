@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.svg">
 <title>Selim Trade Center — Management System</title>
 
 <style>
@@ -567,7 +567,7 @@ html, body, body *, input, select, textarea, button, option, table, th, td {
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
     <div class="login-brand">
-      <div class="mark">STC</div>
+      <div class="mark"><img src="logo.svg" alt="Selim Trade Center"></div>
       <h2>Selim Trade Center</h2><div class="stc-contact-email">ইমেইল: selimtradecenterinfo@gmail.com</div>
       <p>Management System · Account Login</p>
     </div>
@@ -583,7 +583,7 @@ html, body, body *, input, select, textarea, button, option, table, th, td {
 
 <header><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div class="app-header-brand"><img src="logo.svg" alt="Selim Trade Center logo"><div><h1>Selim Trade Center</h1><p>শপিং মল ব্যবস্থাপনা ও হিসাব সফটওয়্যার</p></div></div><div class="user-chip"><span id="signedInLabel">Admin</span><button onclick="logout()">লগআউট</button></div></div></div></header>
 <div class="wrap">
-<div class="sidebar-brand"><div class="sidebar-mark"><img src="icon.svg" alt="STC"></div><div><strong>Selim</strong><small>Trade Center</small></div></div>
+<div class="sidebar-brand"><div class="sidebar-mark"><img src="logo.svg" alt="STC"></div><div><strong>Selim</strong><small>Trade Center</small></div></div>
   <nav class="no-print">
 <button class="active" data-tab="home">📊 ড্যাশবোর্ড</button><button data-tab="shops">🏬 দোকান</button><button data-tab="payments">💰 ভাড়া ও বিল</button><button data-tab="contracts">📄 চুক্তিপত্র</button><button data-tab="documents">📁 ডকুমেন্ট</button><button data-tab="reports">মাসিক স্টেটমেন্ট</button><button data-tab="rentReport">ভাড়া আদায় ও বকেয়া রিপোর্ট</button><button data-tab="backup">ব্যাকআপ</button><button data-tab="users" id="usersNav">ইউজার ম্যানেজমেন্ট</button><button data-tab="account">🔐 আমার অ্যাকাউন্ট</button>
 </nav>
@@ -598,7 +598,7 @@ html, body, body *, input, select, textarea, button, option, table, th, td {
 </div>
 <div id="chequeReminder" class="box" style="display:none;margin:14px 0"></div><div class="box" style="margin:14px 0"><h3>🏢 ফ্লোরভিত্তিক সারসংক্ষেপ</h3><div id="floorDashboard" class="cards"></div><small>পুরোনো দোকানের ফ্লোর তথ্য এখনো নির্ধারণ না করলে তা আলাদাভাবে দেখাবে।</small></div>
 <div class="notice">এটি প্রাথমিক অফলাইন সংস্করণ। দোকান ও হিসাবের তথ্য এই ডিভাইসের ব্রাউজারে সেভ থাকবে—নিয়মিত JSON ব্যাকআপ নিন। অন্য ডিভাইসে তথ্য নিতে ব্যাকআপ রিস্টোর করুন। Google Drive সংযোগ করলে ডকুমেন্ট ক্লাউডে আপলোড ও সিঙ্ক করা যাবে।</div>
-<div class="box" style="margin:14px 0"><h3>📈 আয়-ব্যয়ের চিত্র</h3><div id="dashboardChart" style="display:grid;gap:12px"></div><small style="color:#718096">চলতি মাসের আয় ও ব্যয়ের তুলনা</small></div><div id="dashboardExpiryAlerts" class="dashboard-expiry" style="display:none"></div><div class="notice-board"><h2>📢 নোটিশ বোর্ড</h2><div id="noticeTicker" class="notice-ticker" aria-label="স্ক্রলিং নোটিশ"><div class="notice-ticker-track"><span>📢 এখনো কোনো নোটিশ প্রকাশ করা হয়নি।</span><span>📢 এখনো কোনো নোটিশ প্রকাশ করা হয়নি।</span></div></div><div id="noticeRows"><p>এখনো কোনো নোটিশ নেই।</p></div><div class="no-print notice-entry"><label>নতুন নোটিশ লিখুন</label><textarea id="noticeText" rows="2" placeholder="এখানে গুরুত্বপূর্ণ নোটিশ লিখুন..."></textarea><button onclick="addNotice()" class="notice-add">নোটিশ প্রকাশ করুন</button></div></div><div class="box" id="arrearsPrintBox" style="margin-bottom:14px"><div class="bar"><h2>বকেয়া ভাড়ার তালিকা</h2><button type="button" class="no-print tiny" onclick="printDashboardArrears()">🖨️ প্রিন্ট</button></div><p class="no-print" style="font-size:13px;color:#718096">দোকানের ভাড়া শুরুর মাস বা চুক্তির শুরুর মাস থেকে বর্তমান মাস পর্যন্ত ভাড়ার রেকর্ড ধরে হিসাব করা হয়। দুটির কোনোটিই না থাকলে শুধু বর্তমান মাস ধরা হয়।</p><div class="arrears-print-heading"><h2>Selim Trade Center</h2><div class="stc-contact-email">ইমেইল: selimtradecenterinfo@gmail.com</div><h3>দোকান বকেয়া তালিকা</h3><p>প্রিন্টের তারিখ: <span id="arrearsPrintDate"></span></p></div><div class="tablewrap"><table><thead><tr><th>ফ্লোর</th><th>দোকান</th><th>ভাড়াটিয়া</th><th>মাসিক ভাড়া</th><th>বকেয়া মাস</th><th>বকেয়া টাকা</th></tr></thead><tbody id="arrearsRows"></tbody></table></div></div><div class="box"><h2>সাম্প্রতিক হিসাব</h2><div id="recent"></div></div>
+<div class="box" style="margin:14px 0"><h3>📈 আয়-ব্যয়ের চিত্র</h3><div id="dashboardChart" style="display:grid;gap:12px"></div><small style="color:#718096">চলতি মাসের আয় ও ব্যয়ের তুলনা</small></div><div id="dashboardExpiryAlerts" class="dashboard-expiry" style="display:none"></div><div class="notice-board"><h2>📢 নোটিশ বোর্ড</h2><div id="noticeTicker" class="notice-ticker" aria-label="স্ক্রলিং নোটিশ"><div class="notice-ticker-track"><span>📢 এখনো কোনো নোটিশ প্রকাশ করা হয়নি।</span><span>📢 এখনো কোনো নোটিশ প্রকাশ করা হয়নি।</span></div></div><div id="noticeRows"><p>এখনো কোনো নোটিশ নেই।</p></div><div class="no-print notice-entry"><label>নতুন নোটিশ লিখুন</label><textarea id="noticeText" rows="2" placeholder="এখানে গুরুত্বপূর্ণ নোটিশ লিখুন..."></textarea><button onclick="addNotice()" class="notice-add">নোটিশ প্রকাশ করুন</button></div></div><div class="box" id="arrearsPrintBox" style="margin-bottom:14px"><div class="bar"><h2>বকেয়া ভাড়ার তালিকা</h2><button type="button" class="no-print tiny" onclick="printDashboardArrears()">🖨️ প্রিন্ট</button></div><p class="no-print" style="font-size:13px;color:#718096">দোকানের ভাড়া শুরুর মাস বা চুক্তির শুরুর মাস থেকে বর্তমান মাস পর্যন্ত ভাড়ার রেকর্ড ধরে হিসাব করা হয়। দুটির কোনোটিই না থাকলে শুধু বর্তমান মাস ধরা হয়।</p><div class="arrears-print-heading"><img class="arrears-print-logo" src="logo.svg" alt="Selim Trade Center"><h2>Selim Trade Center</h2><div class="stc-contact-email">ইমেইল: selimtradecenterinfo@gmail.com</div><h3>দোকান বকেয়া তালিকা</h3><p>প্রিন্টের তারিখ: <span id="arrearsPrintDate"></span></p></div><div class="tablewrap"><table><thead><tr><th>ফ্লোর</th><th>দোকান</th><th>ভাড়াটিয়া</th><th>মাসিক ভাড়া</th><th>বকেয়া মাস</th><th>বকেয়া টাকা</th></tr></thead><tbody id="arrearsRows"></tbody></table></div></div><div class="box"><h2>সাম্প্রতিক হিসাব</h2><div id="recent"></div></div>
 </section>
 <section id="shops" class="panel">
 <div class="bar"><h2>দোকান ব্যবস্থাপনা</h2><button class="no-print" onclick="seed()">ডেমো তথ্য ফিরিয়ে আনুন</button></div>
@@ -1573,7 +1573,7 @@ function renderReport(){
   }
 
   </style>
-  <div class="stc-report-head"><div><h2>Selim Trade Center</h2><div class="stc-contact-email">ইমেইল: selimtradecenterinfo@gmail.com</div><p>সেলিম ট্রেড সেন্টার · আদালত সড়ক, খাগড়াছড়ি সদর</p><p>মাসিক আর্থিক বিবরণী / Monthly Financial Statement</p></div><div class="stc-report-tag">রিপোর্ট মাস<br>${esc(fmtMonth)}<br><small>প্রস্তুতের সময়: ${esc(created)}</small><br><small>${reportUser.role==='admin'?'প্রস্তুতকারী: Admin':`প্রস্তুতকারী: ${esc(reportUser.name||'—')}`}</small></div></div>
+  <div class="stc-report-head"><div class="stc-monthly-brand"><img src="logo.svg" alt="Selim Trade Center"><div><h2>Selim Trade Center</h2><div class="stc-contact-email">ইমেইল: selimtradecenterinfo@gmail.com</div><p>সেলিম ট্রেড সেন্টার · আদালত সড়ক, খাগড়াছড়ি সদর</p><p>মাসিক আর্থিক বিবরণী / Monthly Financial Statement</p></div></div><div class="stc-report-tag">রিপোর্ট মাস<br>${esc(fmtMonth)}<br><small>প্রস্তুতের সময়: ${esc(created)}</small><br><small>${reportUser.role==='admin'?'প্রস্তুতকারী: Admin':`প্রস্তুতকারী: ${esc(reportUser.name||'—')}`}</small></div></div>
   <div class="stc-kpis">${card('মোট আয় / Total Income',money(income),incomeRows.length+'টি আয় এন্ট্রি')}${card('মোট ব্যয় / Total Expense',money(expense),expenseRows.length+'টি ব্যয় এন্ট্রি')}${card('নিট উদ্বৃত্ত / Net Balance',money(income-expense),'আয় − ব্যয়')}${card('মোট লেনদেন / Transactions',String(ps.length).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),'এই মাসের এন্ট্রি')}</div>${chartHtml}
   <div class="stc-grid stc-method-summary"><div class="stc-mini"><h3>হিসাবের মাধ্যমভিত্তিক সারাংশ</h3><table><tbody><tr><th>মাধ্যম</th><th>নিট জমা / উত্তোলন</th></tr><tr><td>নগদ / Cash</td><td class="stc-amount">${money(cash)}</td></tr><tr><td>ব্যাংক / Bank</td><td class="stc-amount">${money(bank)}</td></tr><tr class="stc-total"><td>সর্বমোট</td><td class="stc-amount">${money(cash+bank)}</td></tr></tbody></table></div><div class="stc-mini"><h3>আয়-ব্যয়ের সারসংক্ষেপ</h3><table><tbody><tr><td>মোট আয়</td><td class="stc-amount">${money(income)}</td></tr><tr><td>মোট ব্যয়</td><td class="stc-amount">${money(expense)}</td></tr><tr class="stc-total"><td>নিট উদ্বৃত্ত / ঘাটতি</td><td class="stc-amount">${money(income-expense)}</td></tr></tbody></table></div></div>
   <div class="stc-grid"><div class="stc-mini stc-income"><h3 class="stc-mini-head">আয়ের খাতভিত্তিক বিবরণ</h3><table><tbody><tr><th>আয়ের খাত</th><th style="text-align:right">টাকার পরিমাণ</th></tr>${categoryRows(incomeTypes)}<tr class="stc-total"><td>মোট আয়</td><td class="stc-amount">${money(income)}</td></tr></tbody></table></div><div class="stc-mini stc-expense"><h3 class="stc-mini-head">ব্যয়ের খাতভিত্তিক বিবরণ</h3><table><tbody><tr><th>ব্যয়ের খাত</th><th style="text-align:right">টাকার পরিমাণ</th></tr>${categoryRows(expenseTypes)}<tr class="stc-total"><td>মোট ব্যয়</td><td class="stc-amount">${money(expense)}</td></tr></tbody></table></div></div>
@@ -3011,4 +3011,20 @@ button:focus-visible,input:focus,select:focus,textarea:focus{outline-color:#d9a4
  }
 }
 </style>
-</body></html>
+
+<style id="stc-canonical-logo-everywhere">
+/* Reuse the same unchanged logo.svg artwork everywhere. */
+.login-brand .mark{width:190px!important;height:100px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#fff!important;padding:5px!important;border:1px solid #d9a441!important;border-radius:12px!important}
+.login-brand .mark img{display:block;width:100%;height:100%;object-fit:contain!important;filter:none!important}
+.sidebar-mark{width:100px!important;height:58px!important;background:#fff!important;padding:3px!important;border:1px solid #d9a441!important;border-radius:9px!important;box-shadow:none!important}
+.sidebar-mark img{width:100%!important;height:100%!important;object-fit:contain!important;filter:none!important;border-radius:0!important}
+.app-header-brand img{object-fit:contain!important;filter:none!important}
+#reportOutput .stc-annual-logo-img,#reportOutput .stc-monthly-brand img,.receipt .brand-logo,.receipt .building-photo,.arrears-print-logo{object-fit:contain!important;filter:none!important}
+#reportOutput .stc-monthly-brand{display:flex;align-items:center;gap:12px;min-width:0}
+#reportOutput .stc-monthly-brand img{display:block;width:145px;height:76px;object-fit:contain;background:#fff;border:1px solid #d6a43a;border-radius:8px;padding:3px;flex:none}
+#reportOutput .stc-monthly-brand>div{min-width:0}
+#reportOutput .stc-monthly-brand h2{margin:0}
+.arrears-print-logo{display:block;width:170px;height:76px;object-fit:contain;margin:0 auto 6px}
+@media(max-width:600px){.login-brand .mark{width:160px!important;height:84px!important}.sidebar-mark{width:72px!important;height:42px!important}#reportOutput .stc-monthly-brand img{width:105px;height:58px}}
+@media print{#reportOutput .stc-monthly-brand img,.arrears-print-logo,.receipt .brand-logo,.receipt .building-photo,#reportOutput .stc-annual-logo-img{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;filter:none!important}}
+</style></body></html>
