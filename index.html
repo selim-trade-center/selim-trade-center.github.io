@@ -572,12 +572,12 @@ html, body, body *, input, select, textarea, button, option, table, th, td {
       <p>Management System · Account Login</p>
     </div>
     <form id="loginForm">
-      <label>ইউজারনেম</label><input id="loginUser" type="text" autocomplete="username" placeholder="আপনার নির্ধারিত ইউজারনেম লিখুন" required>
+      <label>ইউজারনেম / ইমেইল</label><input id="loginUser" type="text" autocomplete="username" placeholder="ইউজারনেম অথবা নিবন্ধিত ইমেইল লিখুন" required>
       <label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড" required>
       <button id="stcLoginButton" type="button" style="width:100%;margin-top:16px">লগইন করুন</button>
       <div id="loginError" class="login-error">ইউজারনেম অথবা পাসওয়ার্ড সঠিক নয়।</div>
     </form>
-    <p style="font-size:12px;color:#718096;margin:18px 0 0">আপনার নির্ধারিত ইউজারনেম ও পাসওয়ার্ড দিয়ে লগইন করুন।</p>
+    <p style="font-size:12px;color:#718096;margin:18px 0 0">আপনার নিবন্ধিত ইউজারনেম অথবা ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।</p>
   </div>
 </div>
 
@@ -827,8 +827,9 @@ window.addEventListener('unhandledrejection', function(event){
 // Username login uses a private synthetic email address; no staff email inbox is needed.
 window.stcUsernameToEmail = function(value){
   const raw=String(value||'').trim();
-  // Staff and Admin must sign in with their assigned username, never an email address.
-  if(!raw || raw.includes('@')) return '';
+  if(!raw) return '';
+  // Accept both existing Firebase email accounts and assigned username aliases.
+  if(raw.includes('@')) return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(raw) ? raw.toLowerCase() : '';
   const digits={'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
   let key=raw.toLowerCase().replace(/[০-৯]/g,d=>digits[d]).replace(/ইউজার/g,'user').replace(/[^a-z0-9]/g,'');
   return key ? key+'@stc-login.example' : '';
