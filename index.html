@@ -1436,144 +1436,7 @@ function renderReport(){
   #reportOutput .print-signatures span{width:30%;border-top:1px solid #8393a0;padding-top:6px;text-align:center;font-size:10px;color:#344c5e}
   #reportOutput .stc-meta{font-size:9px;color:#728292;text-align:center;border-top:1px solid #e2e9ee;padding-top:7px;margin-top:10px}#reportOutput .stc-print-user{font-size:9px;color:#344c5e;text-align:center;margin:7px 0 3px;padding:5px 8px;border:1px solid #dce5ec;background:#f7fafc}
   #reportOutput .stc-chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}#reportOutput .stc-chart{min-width:0}#reportOutput .stc-chart-row{margin:9px 0}#reportOutput .stc-chart-row>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:10px;margin-bottom:4px}#reportOutput .stc-chart-row strong{white-space:nowrap;color:#173f59}#reportOutput .stc-chart-track{height:10px;border-radius:20px;background:#eaf0f4;overflow:hidden}#reportOutput .stc-chart-track span{display:block;height:100%;border-radius:20px;min-width:2px} @media(max-width:700px){#reportOutput .stc-chart-grid{grid-template-columns:1fr}#reportOutput .stc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#reportOutput .stc-grid{grid-template-columns:1fr}#reportOutput .stc-report-head{align-items:flex-start;flex-direction:column}}
-  @media print{@page{size:A4 portrait;margin:4mm}#reportOutput{padding:0;border-radius:0}#reportOutput .stc-report-head{background:linear-gradient(112deg,#102f49,#176078)!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#reportOutput .stc-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:7px 0}#reportOutput .stc-grid{grid-template-columns:1fr;gap:7px;margin:7px 0}#reportOutput .stc-chart-grid{grid-template-columns:1fr;gap:7px;margin:7px 0}#reportOutput .stc-kpis .card{padding:8px 9px 8px 12px}#reportOutput .stc-kpis .metric{font-size:15px}#reportOutput h3{margin:8px 0 5px}#reportOutput .stc-mini{padding:7px 9px}#reportOutput .stc-mini th,#reportOutput .stc-mini td{padding:3px 5px}#reportOutput .tablewrap{break-inside:auto;overflow:visible}#reportOutput .tablewrap thead{display:table-header-group}#reportOutput .tablewrap tr{break-inside:avoid;page-break-inside:avoid}#reportOutput .tablewrap th,#reportOutput .tablewrap td{padding:3px 4px;font-size:7.5pt}#reportOutput .print-signatures{margin-top:16px!important}#reportOutput .stc-meta{margin-top:6px}}
-  
-  /* Authoritative monthly-only print layout: keep the real report heading at the top of every page. */
-  @media print {
-    @page stcMonthlyFinal { size: A4 portrait !important; margin: 36mm 9mm 28mm 9mm !important; }
-    body.stc-print-monthly { page: stcMonthlyFinal !important; margin:0 !important; padding:0 !important; background:#fff !important; }
-    html:has(body.stc-print-monthly) { margin:0 !important; padding:0 !important; }
-    body.stc-print-monthly::before {
-      content:"" !important; position:fixed !important; inset:2.5mm !important;
-      box-sizing:border-box !important; border:0.75pt solid #71869a !important;
-      pointer-events:none !important; z-index:999999 !important;
-    }
-    body.stc-print-monthly #reports {
-      display:block !important; position:static !important; width:100% !important;
-      max-width:none !important; margin:0 !important; padding:0 !important;
-      min-height:0 !important; height:auto !important; box-sizing:border-box !important;
-    }
-    body.stc-print-monthly #reportOutput {
-      display:block !important; position:static !important; width:100% !important;
-      max-width:none !important; min-height:0 !important; height:auto !important;
-      margin:0 !important; padding:0 !important; overflow:visible !important;
-      box-sizing:border-box !important; transform:none !important; border:0 !important;
-      border-radius:0 !important; box-shadow:none !important; background:#fff !important;
-      color:#203449 !important;
-    }
-    /* Fixed header repeats on each printed page; positive top keeps it out of the footer. */
-    body.stc-print-monthly #reportOutput .stc-report-head {
-      position:fixed !important; top:4mm !important; left:9mm !important; right:9mm !important;
-      width:auto !important; box-sizing:border-box !important;
-      display:flex !important; align-items:center !important; justify-content:space-between !important;
-      gap:5mm !important; padding:3mm 4mm !important; margin:0 !important;
-      border:0 !important; border-bottom:2pt solid #d4ad63 !important; border-radius:0 !important;
-      background:linear-gradient(112deg,#102f49 0%,#176078 68%,#b78b43 145%) !important;
-      color:#fff !important; box-shadow:none !important; z-index:1000000 !important;
-      -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;
-    }
-    body.stc-print-monthly #reportOutput .stc-report-head h2 {
-      color:#fff !important; font-size:15pt !important; line-height:1.1 !important; margin:0 0 1mm !important;
-    }
-    body.stc-print-monthly #reportOutput .stc-report-head p,
-    body.stc-print-monthly #reportOutput .stc-report-tag,
-    body.stc-print-monthly #reportOutput .stc-report-tag small {
-      color:#eaf3f7 !important; font-size:7.5pt !important; line-height:1.15 !important; margin:1mm 0 !important;
-    }
-    body.stc-print-monthly #reportOutput .stc-contact-email {
-      color:#ffd36e !important; font-size:8pt !important; font-weight:700 !important; text-align:left !important;
-    }
-    body.stc-print-monthly #reportOutput .stc-chart-grid { display:none !important; }
-    body.stc-print-monthly #reportOutput .stc-kpis {
-      display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important;
-      gap:2mm !important; margin:0 0 2mm !important; break-inside:avoid !important;
-    }
-    body.stc-print-monthly #reportOutput .stc-kpis .card {
-      min-width:0 !important; padding:2mm !important; border-radius:1.5mm !important;
-      box-shadow:none !important; break-inside:avoid !important;
-    }
-    body.stc-print-monthly #reportOutput .stc-kpis .metric { font-size:10pt !important; line-height:1.15 !important; margin:1mm 0 !important; }
-    body.stc-print-monthly #reportOutput .stc-kpis .card small { font-size:7pt !important; }
-    body.stc-print-monthly #reportOutput .stc-grid {
-      display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-      gap:2mm !important; margin:0 0 2mm !important;
-    }
-    body.stc-print-monthly #reportOutput .stc-mini {
-      min-width:0 !important; padding:2mm !important; border-radius:1mm !important;
-      box-shadow:none !important; break-inside:avoid !important; page-break-inside:avoid !important;
-    }
-    body.stc-print-monthly #reportOutput h3 { font-size:8pt !important; line-height:1.15 !important; margin:0 0 1.2mm !important; }
-    body.stc-print-monthly #reportOutput .stc-mini table {
-      width:100% !important; min-width:0 !important; table-layout:fixed !important; border-collapse:collapse !important;
-    }
-    body.stc-print-monthly #reportOutput .stc-mini th,
-    body.stc-print-monthly #reportOutput .stc-mini td {
-      font-size:7pt !important; line-height:1.1 !important; padding:1mm !important;
-      white-space:normal !important; overflow-wrap:anywhere !important;
-    }
-    body.stc-print-monthly #reportOutput .tablewrap {
-      display:block !important; width:100% !important; max-width:100% !important;
-      overflow:visible !important; border:0.5pt solid #9aa8b3 !important;
-      border-radius:0 !important; box-shadow:none !important;
-    }
-    body.stc-print-monthly #reportOutput .stc-monthly-detail-multipage {
-      display:block !important; min-height:0 !important; width:100% !important;
-      break-before:auto !important; page-break-before:auto !important;
-    }
-    body.stc-print-monthly #reportOutput .stc-monthly-detail-multipage > h3 { margin:1mm 0 !important; }
-    body.stc-print-monthly #reportOutput table.stc-monthly-detail-table {
-      display:table !important; width:100% !important; max-width:100% !important; min-width:0 !important;
-      table-layout:fixed !important; border-collapse:collapse !important; margin:0 !important;
-      break-inside:auto !important; page-break-inside:auto !important;
-    }
-    body.stc-print-monthly #reportOutput table.stc-monthly-detail-table > thead {
-      display:table-header-group !important;
-    }
-    body.stc-print-monthly #reportOutput table.stc-monthly-detail-table > thead > tr {
-      display:table-row !important; break-inside:avoid !important; page-break-inside:avoid !important;
-    }
-    body.stc-print-monthly #reportOutput table.stc-monthly-detail-table th,
-    body.stc-print-monthly #reportOutput table.stc-monthly-detail-table td {
-      box-sizing:border-box !important; font-family:"Noto Sans Bengali","Noto Sans Bengali UI",system-ui,Arial,sans-serif !important;
-      font-size:7pt !important; line-height:1.12 !important; padding:1.2mm 0.8mm !important;
-      white-space:normal !important; overflow-wrap:anywhere !important; word-break:normal !important;
-      border:0.5pt solid #9aa8b3 !important;
-    }
-    body.stc-print-monthly #reportOutput table.stc-monthly-detail-table th {
-      background:#173f59 !important; color:#fff !important;
-    }
-    body.stc-print-monthly #reportOutput table.stc-monthly-detail-table tbody tr {
-      break-inside:avoid !important; page-break-inside:avoid !important;
-    }
-    /* Signatures and maker details stay inside the page border and repeat on every page. */
-    body.stc-print-monthly #reportOutput .print-signatures {
-      position:fixed !important; left:12mm !important; right:12mm !important; bottom:13mm !important;
-      display:flex !important; justify-content:space-between !important; gap:7mm !important;
-      margin:0 !important; padding:0 !important; background:#fff !important; z-index:1000000 !important;
-    }
-    body.stc-print-monthly #reportOutput .print-signatures span {
-      display:block !important; width:30% !important; min-height:8mm !important;
-      border-top:0.7pt solid #344c5e !important; padding-top:1.2mm !important;
-      text-align:center !important; font-size:7pt !important; color:#263d50 !important;
-    }
-    body.stc-print-monthly #reportOutput .stc-print-user {
-      position:fixed !important; left:10mm !important; right:10mm !important; bottom:5mm !important;
-      display:block !important; box-sizing:border-box !important; margin:0 !important;
-      padding:1mm 2mm !important; border:0 !important; border-top:0.5pt solid #b8c5cf !important;
-      background:#fff !important; text-align:center !important; font-size:6.8pt !important;
-      line-height:1.1 !important; color:#344c5e !important; z-index:1000000 !important;
-    }
-    body.stc-print-monthly #reportOutput .stc-meta { display:none !important; }
-    body.stc-print-monthly #reports .no-print,
-    body.stc-print-monthly #reports button,
-    body.stc-print-monthly #reports form { display:none !important; }
-    body.stc-print-monthly #reportOutput,
-    body.stc-print-monthly #reportOutput * {
-      font-family:"Noto Sans Bengali","Noto Sans Bengali UI",system-ui,Arial,sans-serif !important;
-    }
-  }
-
-  </style>
+    </style>
 
   <style id="stc-monthly-report-rendered-style-fix">
 #reportOutput{font-family:"Noto Sans Bengali","Noto Sans",Arial,sans-serif!important;color:#172a45!important;background:#fff!important}
@@ -1607,25 +1470,31 @@ function renderReport(){
 }
 
 async function printFinancialReport(period){
- if(period==='year'){
-  await renderAnnualReport();
-  document.body.classList.add('stc-print-annual');
-  requestAnimationFrame(()=>window.print());
-  return;
- }
+ if(period==='year'){await renderAnnualReport();document.body.classList.add('stc-print-annual');requestAnimationFrame(()=>window.print());return;}
  renderReport();
  const source=document.getElementById('reportOutput');
  if(!source||!source.querySelector('.stc-report-head')){alert('আগে মাসিক স্টেটমেন্ট তৈরি করুন।');return;}
- const printWindow=window.open('','_blank','width=1100,height=800');
- if(!printWindow){alert('প্রিন্ট উইন্ডো খোলা যায়নি। ব্রাউজারের পপ-আপ অনুমতি দিন।');return;}
- const report=source.cloneNode(true);
- report.querySelectorAll('style, .no-print, button, form').forEach(el=>el.remove());
- const printCss="@page{size:A4 portrait;margin:4mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#172a45;font-family:\"Noto Sans Bengali\",\"Noto Sans\",Arial,sans-serif;font-size:9pt;line-height:1.25;-webkit-print-color-adjust:exact;print-color-adjust:exact}body:before{content:\"\";position:fixed;inset:2.5mm;border:1.5pt solid #0d548f;box-shadow:inset 0 0 0 1pt #d8ae38;border-radius:2mm;pointer-events:none;z-index:99}#reportOutput{width:100%;margin:0;padding:0;background:#fff;color:#172a45}.stc-report-head{display:grid;grid-template-columns:minmax(0,1fr) 38mm;align-items:center;gap:3mm;padding:3mm 4mm;margin:0 0 3mm;border:2pt solid #d8ae38;border-radius:2mm;background:linear-gradient(115deg,#087cc4 0%,#07529a 48%,#07366f 100%);color:#fff;break-inside:avoid}.stc-monthly-brand{display:grid;grid-template-columns:29mm minmax(0,1fr);align-items:center;gap:2mm;min-width:0}.stc-monthly-brand img{display:block;width:29mm;height:21mm;object-fit:contain;background:#fff;border:1pt solid #d8ae38;padding:.5mm}.stc-monthly-brand>div{text-align:center}.stc-monthly-brand h2{margin:0 0 1mm;color:#ffdc78;font-size:16pt;font-weight:900;line-height:1.2;text-shadow:1px 1px 1px #082b55}.stc-monthly-brand p{margin:.7mm 0;color:#fff;font-size:8pt}.stc-report-tag{padding:2mm;background:linear-gradient(135deg,#07549a,#07376f);border-left:1.5pt solid #d8ae38;color:#fff;text-align:center;font-size:8pt;font-weight:800}.stc-report-tag small{font-size:6.5pt;color:#fff}.stc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2mm;margin:0 0 3mm}.stc-kpis .card{padding:2mm;border:1pt solid #9bbbd7;border-radius:2mm;background:#f7fbff;break-inside:avoid}.stc-kpis .card small{font-size:7pt;color:#073f82}.stc-kpis .metric{font-size:11pt;font-weight:900;color:#07549a;margin:1mm 0}.stc-chart-grid{display:none!important}.stc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin:0 0 3mm}.stc-mini{min-width:0;padding:2mm;border:1pt solid #9bbbd7;border-radius:1mm;break-inside:avoid}h3{font-size:8.5pt;color:#073f82;margin:0 0 1.5mm;border-left:2pt solid #d8ae38;padding-left:2mm}.stc-mini table{width:100%;border-collapse:collapse;font-size:7.5pt}.stc-mini th,.stc-mini td{padding:1.2mm;border:.5pt solid #c4d7e8;text-align:left}.stc-mini th{background:#e4f1fb;color:#073f82}.stc-amount{text-align:right!important;white-space:nowrap;font-weight:700}.stc-total td{background:#dcecf9;color:#06458e;font-weight:900}.stc-monthly-detail-multipage{margin-top:3mm}.stc-monthly-detail-multipage>h3{margin:0 0 2mm}.tablewrap{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;border:.7pt solid #8db1d1}table.stc-monthly-detail-table{display:table;width:100%;max-width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;font-size:7pt}table.stc-monthly-detail-table thead{display:table-header-group}table.stc-monthly-detail-table thead tr:not(.stc-monthly-repeat-brand) th:nth-child(1),table.stc-monthly-detail-table tbody td:nth-child(1){width:4%}table.stc-monthly-detail-table thead tr:not(.stc-monthly-repeat-brand) th:nth-child(2),table.stc-monthly-detail-table tbody td:nth-child(2){width:8%}table.stc-monthly-detail-table thead tr:not(.stc-monthly-repeat-brand) th:nth-child(3),table.stc-monthly-detail-table tbody td:nth-child(3){width:10%}table.stc-monthly-detail-table thead tr:not(.stc-monthly-repeat-brand) th:nth-child(4),table.stc-monthly-detail-table tbody td:nth-child(4){width:7%}table.stc-monthly-detail-table thead tr:not(.stc-monthly-repeat-brand) th:nth-child(5),table.stc-monthly-detail-table tbody td:nth-child(5){width:5%}table.stc-monthly-detail-table thead tr:not(.stc-monthly-repeat-brand) th:nth-child(6),table.stc-monthly-detail-table tbody td:nth-child(6){width:10%}table.stc-monthly-detail-table thead tr:not(.stc-monthly-repeat-brand) th:nth-child(7),table.stc-monthly-detail-table tbody td:nth-child(7){width:7%}table.stc-monthly-detail-table thead tr:not(.stc-monthly-repeat-brand) th:nth-child(8),table.stc-monthly-detail-table tbody td:nth-child(8){width:17%}table.stc-monthly-detail-table thead tr:not(.stc-monthly-repeat-brand) th:nth-child(9),table.stc-monthly-detail-table tbody td:nth-child(9){width:9%}table.stc-monthly-detail-table thead tr:not(.stc-monthly-repeat-brand) th:nth-child(10),table.stc-monthly-detail-table tbody td:nth-child(10){width:23%}table.stc-monthly-detail-table tr{break-inside:avoid;page-break-inside:avoid}table.stc-monthly-detail-table th,table.stc-monthly-detail-table td{box-sizing:border-box;max-width:0;padding:1.2mm .7mm;border:.5pt solid #9bbbd7;vertical-align:top;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;font-size:7pt;color:#172a45}table.stc-monthly-detail-table thead tr:not(.stc-monthly-repeat-brand) th{background:#07549a;color:#fff}.stc-monthly-repeat-brand th{padding:0!important;background:#e4f1fb}.stc-monthly-repeat-brand .stc-report-head{margin:0;padding:1.5mm 2mm;border:0;border-bottom:1pt solid #d8ae38}.stc-monthly-repeat-brand .stc-monthly-repeat-logo{width:22mm;height:14mm;object-fit:contain}.print-signatures{display:flex;justify-content:space-between;gap:8mm;margin:12mm 2mm 4mm;break-inside:avoid}.print-signatures span{width:30%;padding-top:2mm;border-top:.7pt solid #344c5e;text-align:center;font-size:8pt}.stc-print-user{margin-top:3mm;padding:2mm;border:1pt solid #9bbbd7;background:#f4f9fd;text-align:center;font-size:7pt;color:#244b68}.stc-meta{display:none}@media print{a{color:inherit;text-decoration:none}}";
- printWindow.document.open();
- printWindow.document.write('<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+location.href.replace(/"/g,'&quot;')+'"><title>মাসিক আর্থিক বিবরণী - Selim Trade Center</title><style>'+printCss+'</style></head><body><div id="reportOutput">'+report.innerHTML+'</div></body></html>');
- printWindow.document.close();
- printWindow.focus();
- setTimeout(()=>{printWindow.print();},700);
+ const win=window.open('','_blank','width=1100,height=800');
+ if(!win){alert('প্রিন্ট উইন্ডো খোলা যায়নি। ব্রাউজারের পপ-আপ অনুমতি দিন।');return;}
+ const bn=v=>String(v).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)]);
+ const user=signedInUser||{},prepared=user.role==='admin'?'Admin':([user.username,user.userName,user.user_name,user.name].find(v=>v&&!String(v).includes('@'))||'—');
+ const now=new Date(),date=fmtDate(now),time=(()=>{let h=now.getHours(),a=h>=12?'PM':'AM';h=h%12||12;return String(h).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+':'+String(now.getSeconds()).padStart(2,'0')+' '+a;})();
+ const month=(source.querySelector('.stc-report-tag')?.innerText||'').split('\n')[1]||(document.getElementById('reportMonth')?.value||'');
+ const ico=(kind)=>{const p={cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',user:'<circle cx="12" cy="8" r="3.2"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21"/>',mail:'<rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>'};return '<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:#f1c75b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round">'+p[kind]+'</svg>';};
+ const head='<header class="m-head"><div class="m-brand"><div class="m-logo"><img src="logo.webp" alt="Selim Trade Center"></div><div class="m-title"><b>মাসিক আর্থিক<br>স্টেটমেন্ট</b><strong>রিপোর্ট মাস: '+bn(month)+'</strong><small>মাসিক হিসাব ও লেনদেনের বিবরণ</small></div></div><div class="m-center"><b>সেলিম ট্রেড সেন্টার</b><i></i><span>আদালত সড়ক, খাগড়াছড়ি সদর,</span><span>খাগড়াছড়ি-৮৮০০</span><em>'+ico('mail')+' selimtradecenterinfo@gmail.com</em></div><div class="m-meta"><div>'+ico('cal')+'<span>রিপোর্টের ধরন</span><b>:</b><strong>মাসিক স্টেটমেন্ট</strong></div><div>'+ico('cal')+'<span>রিপোর্ট মাস</span><b>:</b><strong>'+bn(month)+'</strong></div><div>'+ico('clock')+'<span>রিপোর্ট তৈরির সময়</span><b>:</b><strong>'+date+' · '+time+'</strong></div><div>'+ico('user')+'<span>প্রস্তুতকারী</span><b>:</b><strong class="m-user">'+esc(prepared)+'</strong></div></div></header>';
+ const sig='<div class="m-sign"><div><i></i><b>প্রস্তুতকারীর স্বাক্ষর</b></div><div><i></i><b>হিসাবরক্ষকের স্বাক্ষর</b></div><div><i></i><b>অনুমোদনকারীর স্বাক্ষর</b></div></div>';
+ const foot=n=>'<footer class="m-foot"><div>'+ico('user')+'<span>প্রস্তুতকারী: <b class="m-user">'+esc(prepared)+'</b></span></div><div>'+ico('cal')+'<span>তারিখ: <b>'+date+'</b></span></div><div>'+ico('clock')+'<span>সময়: <b>'+time+'</b></span></div><strong>পৃষ্ঠা '+bn(n)+'</strong></footer>';
+ const get=q=>source.querySelector(q)?.outerHTML||'';
+ const summary='<main class="m-summary">'+get('.stc-kpis')+get('.stc-method-summary')+get('.stc-grid:not(.stc-method-summary)')+'</main>';
+ const tbl=source.querySelector('.stc-monthly-detail-table'),thead=tbl?.querySelector('thead tr:not(.stc-monthly-repeat-brand)')?.outerHTML||'<tr><th>লেনদেন</th></tr>';
+ const rows=Array.from(tbl?.querySelectorAll('tbody tr')||[]).filter(r=>!r.querySelector('.stc-empty'));
+ const per=8,chunks=[];for(let i=0;i<rows.length;i+=per)chunks.push(rows.slice(i,i+per));
+ const total=1+chunks.length,pages=['<article class="m-page">'+head+summary+sig+foot('১/'+bn(total))+'</article>'];
+ chunks.forEach((part,i)=>{const body='<section class="m-details"><div class="m-detail-title"><b>লেনদেনের বিস্তারিত বিবরণ</b><span>চলমান পৃষ্ঠা: '+bn(i+2)+'/'+bn(total)+'</span></div><table class="m-table"><thead>'+thead+'</thead><tbody>'+part.map(r=>r.outerHTML).join('')+'</tbody></table><p class="m-note">এই পৃষ্ঠায় '+bn(part.length)+'টি লেনদেন · মাসিক মোট '+bn(rows.length)+'টি লেনদেন</p></section>';pages.push('<article class="m-page">'+head+body+sig+foot(bn(i+2)+'/'+bn(total))+'</article>');});
+ const css='@page{size:A4 portrait;margin:4mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#172a45;font-family:"Noto Sans Bengali","Noto Sans Bengali UI",system-ui,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}.m-page{width:202mm;height:289mm;min-height:289mm;max-height:289mm;padding:1.5mm;display:flex;flex-direction:column;background:#fff;border:2px solid #0d548f;box-shadow:inset 0 0 0 1.3px #d8ae38;border-radius:2.5mm;margin:0 auto 7mm;overflow:hidden;page-break-after:always;break-after:page;position:relative}.m-page:last-child{page-break-after:auto;break-after:auto}.m-head{height:39mm;min-height:39mm;max-height:39mm;display:grid;grid-template-columns:34% 39% 27%;border:2px solid #d8ae38;border-radius:2.5mm;background:linear-gradient(115deg,#087cc4,#07529a 48%,#07366f);overflow:hidden;color:#fff}.m-brand{display:grid;grid-template-rows:66% 34%;background:linear-gradient(145deg,#fff,#f7fbff 70%,#e5eff9);border-right:2px solid #d8ae38;min-width:0}.m-logo{display:flex;align-items:center;justify-content:center;padding:1mm 2mm 0}.m-logo img{width:100%;height:24mm;object-fit:contain}.m-title{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(105deg,#07529a,#087dc0);gap:.4mm;padding:.4mm}.m-title b{font-size:10pt;color:#f6cf63;line-height:1.2}.m-title strong{font-size:8pt;color:#fff}.m-title small{font-size:6.2pt;color:#fff}.m-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1mm 2mm;border-right:2px solid #d8ae38;gap:1mm;background:linear-gradient(120deg,#087fc5,#07549b 60%,#073d7d)}.m-center>b{font-size:19pt;color:#f6d36c;text-shadow:1px 2px 1px #082b55,-1px -1px 0 #17385c;white-space:nowrap}.m-center>i{width:72%;height:2px;background:#d9ae3e;position:relative;margin:1mm 0}.m-center>i:after{content:"✥";position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);background:#07569d;color:#f5d16b;padding:0 2mm;font-style:normal}.m-center>span{font-size:8.2pt;font-weight:700;color:#fff}.m-center>em{display:flex;align-items:center;gap:1mm;font-size:7.5pt;font-style:normal;color:#fff;font-weight:700}.m-meta{display:flex;flex-direction:column;justify-content:center;gap:2.1mm;padding:1.5mm}.m-meta>div{display:grid;grid-template-columns:6mm 1fr 2mm 1.1fr;align-items:center;gap:.6mm;font-size:6.6pt;line-height:1.2;color:#fff}.m-meta svg{width:17px;height:17px}.m-meta strong{font-size:6.4pt;overflow-wrap:anywhere}.m-user{color:#f3a0a0!important;font-weight:900!important}.m-summary{display:flex;flex-direction:column;flex:1;min-height:0;padding-top:2mm;gap:2mm}.m-summary .stc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2mm;margin:0}.m-summary .card{min-width:0;padding:2mm;border:1.3px solid #9bbbd7;border-radius:2mm;background:#f7fbff;box-shadow:none}.m-summary .card:before{background:#087fc5}.m-summary .card:nth-child(2):before{background:#d8ae38}.m-summary .card:nth-child(3):before{background:#267a43}.m-summary .card:nth-child(4):before{background:#07549a}.m-summary .card small{font-size:7pt;color:#173f91}.m-summary .metric{font-size:10pt;line-height:1.15;color:#123e9a;margin:1mm 0}.m-summary .stc-grid{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:0}.m-summary .stc-mini{min-width:0;padding:2mm;border:1px solid #9bbbd7;border-radius:2mm;background:#fff;box-shadow:none}.m-summary h3{margin:0 0 1mm;padding:1mm 2mm;background:linear-gradient(90deg,#087fc5,#07539a);color:#fff;font-size:8.5pt;border-radius:1mm}.m-summary table{width:100%;border-collapse:collapse;table-layout:fixed}.m-summary th,.m-summary td{border:1px solid #b7cbe2;padding:1.1mm 1.5mm;font-size:7.5pt;line-height:1.2;color:#172a45;overflow-wrap:anywhere}.m-summary th{background:#e4f1fb;color:#073f82}.m-summary .stc-amount{text-align:right;white-space:nowrap;font-weight:700}.m-summary .stc-total td{background:#dcecf9;color:#06458e;font-weight:900}.m-summary .stc-chart-grid{display:none!important}.m-details{flex:1;min-height:0;padding-top:2mm;display:flex;flex-direction:column}.m-detail-title{display:flex;justify-content:space-between;background:linear-gradient(90deg,#087fc5,#07539a);color:#fff;padding:1.5mm 2mm;margin-bottom:1mm;font-size:9pt;border-bottom:1px solid #d8ae38}.m-detail-title span{font-size:7.5pt}.m-table{width:100%;border-collapse:collapse;table-layout:fixed}.m-table th,.m-table td{border:1px solid #b7cbe2;padding:1.2mm .7mm;font-size:7pt;line-height:1.2;color:#172a45;vertical-align:top;overflow-wrap:anywhere;word-break:break-word}.m-table th{background:#e4f1fb;color:#073f82;text-align:center}.m-table th:nth-child(1),.m-table td:nth-child(1){width:4%}.m-table th:nth-child(2),.m-table td:nth-child(2){width:8%}.m-table th:nth-child(3),.m-table td:nth-child(3){width:10%}.m-table th:nth-child(4),.m-table td:nth-child(4){width:7%}.m-table th:nth-child(5),.m-table td:nth-child(5){width:5%}.m-table th:nth-child(6),.m-table td:nth-child(6){width:10%}.m-table th:nth-child(7),.m-table td:nth-child(7){width:7%}.m-table th:nth-child(8),.m-table td:nth-child(8){width:17%}.m-table th:nth-child(9),.m-table td:nth-child(9){width:9%}.m-table th:nth-child(10),.m-table td:nth-child(10){width:23%}.m-table tr{break-inside:avoid;page-break-inside:avoid}.m-note{font-size:7pt;text-align:right;color:#40536b;margin-top:1mm}.m-sign{display:grid;grid-template-columns:repeat(3,1fr);height:16mm;min-height:16mm;margin-top:2mm;align-items:center;flex:none}.m-sign>div{text-align:center;height:13mm;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-right:1px solid #aeb8c5}.m-sign>div:last-child{border:0}.m-sign i{width:66%;height:7mm;border-bottom:1px solid #4a5565;margin-bottom:1mm}.m-sign b{font-size:8pt;color:#202b3b}.m-foot{height:10mm;min-height:10mm;border:1.4px solid #8db1d1;border-radius:1.5mm;background:linear-gradient(90deg,#f6fbff,#fff,#f6fbff);display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:center;padding:0 3mm;gap:2mm;flex:none}.m-foot>div{display:flex;align-items:center;justify-content:center;gap:2mm;border-right:1px solid #9bb1c6;height:7mm;padding-right:1mm;font-size:7.5pt;white-space:nowrap}.m-foot>div:last-of-type{border:0}.m-foot strong{font-size:8pt;white-space:nowrap;color:#182a43}@media print{html,body{margin:0!important;padding:0!important}.m-page{width:202mm!important;height:289mm!important;min-height:289mm!important;max-height:289mm!important;margin:0!important;padding:1.5mm!important;box-shadow:none!important;overflow:hidden!important}.m-page,.m-head,.m-sign,.m-foot,.m-table tr{break-inside:avoid!important;page-break-inside:avoid!important}}';
+ win.document.open();
+ win.document.write('<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+location.href.replace(/"/g,'&quot;')+'"><title>মাসিক আর্থিক স্টেটমেন্ট - Selim Trade Center</title><style>'+css+'</style></head><body>'+pages.join('')+'</body></html>');
+ win.document.close();win.focus();setTimeout(()=>win.print(),700);
 }
 window.addEventListener('afterprint',()=>document.body.classList.remove('stc-print-monthly','stc-print-annual','stc-print-rent'));
 function annualRows(year){return (db.payments||[]).filter(p=>(p.date||'').slice(0,4)===String(year)||(!p.date&&String(p.month||'').slice(0,4)===String(year))).filter(p=>(p.account!=='cheque'||p.chequeStatus==='cleared'));}
@@ -2516,179 +2385,9 @@ body.stc-print-annual #reportOutput, body.stc-print-annual #reportOutput * {
 
 </style>
 
-<style id="stc-monthly-statement-final-a4-print">
-@media print {
-  @page stcMonthlyFinal { size: A4 portrait !important; margin: 34mm 9mm 30mm 9mm !important; }
-  body.stc-print-monthly { page: stcMonthlyFinal !important; }
-  body.stc-print-monthly, body.stc-print-monthly html { background:#fff !important; }
-  body.stc-print-monthly::before {
-    content:"" !important; position:fixed !important; inset:2mm !important;
-    border:0.8pt solid #71869a !important; z-index:999999 !important; pointer-events:none !important;
-    box-sizing:border-box !important;
-  }
-  body.stc-print-monthly #reports { display:block !important; position:static !important; width:auto !important; margin:0 !important; padding:0 !important; }
-  body.stc-print-monthly #reportOutput {
-    display:block !important; position:static !important; width:100% !important; max-width:none !important;
-    margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important;
-    overflow:visible !important; box-sizing:border-box !important;
-  }
-  body.stc-print-monthly #reportOutput .stc-report-head {
-    position:fixed !important; top:4mm !important; left:9mm !important; right:9mm !important;
-    display:flex !important; align-items:center !important; justify-content:space-between !important;
-    gap:8px !important; padding:7px 10px !important; margin:0 !important;
-    border-radius:0 !important; border-bottom:3px solid #d4ad63 !important;
-    background:linear-gradient(112deg,#102f49 0%,#176078 68%,#b78b43 145%) !important;
-    color:#fff !important; box-shadow:none !important; z-index:1000000 !important;
-    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;
-  }
-  body.stc-print-monthly #reportOutput .stc-report-head h2 { color:#fff !important; font-size:17pt !important; margin:0 !important; }
-  body.stc-print-monthly #reportOutput .stc-report-head p,
-  body.stc-print-monthly #reportOutput .stc-report-tag,
-  body.stc-print-monthly #reportOutput .stc-report-tag small { color:#eaf3f7 !important; font-size:8.5pt !important; }
-  body.stc-print-monthly #reportOutput .stc-contact-email { color:#f4d27a !important; text-align:left !important; }
-  body.stc-print-monthly #reportOutput .stc-chart-grid { display:none !important; }
-  body.stc-print-monthly #reportOutput .stc-method-summary { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:6px !important; }
-  body.stc-print-monthly #reportOutput .stc-kpis { display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:5px !important; margin:5px 0 !important; }
-  body.stc-print-monthly #reportOutput .stc-kpis .card { padding:5px !important; min-width:0 !important; }
-  body.stc-print-monthly #reportOutput .stc-kpis .metric { font-size:11pt !important; }
-  body.stc-print-monthly #reportOutput .stc-grid { gap:5px !important; margin:5px 0 !important; }
-  body.stc-print-monthly #reportOutput .stc-mini { padding:4px 5px !important; border-radius:3px !important; }
-  body.stc-print-monthly #reportOutput h3 { font-size:9pt !important; margin:4px 0 3px !important; }
-  body.stc-print-monthly #reportOutput,
-  body.stc-print-monthly #reportOutput * { font-family:"Noto Sans Bengali","Noto Sans Bengali UI",system-ui,Arial,sans-serif !important; }
-  body.stc-print-monthly #reportOutput table { width:100% !important; min-width:0 !important; table-layout:fixed !important; border-collapse:collapse !important; }
-  body.stc-print-monthly #reportOutput table th,
-  body.stc-print-monthly #reportOutput table td { font-size:8pt !important; line-height:1.15 !important; padding:2px 2.5px !important; white-space:normal !important; overflow-wrap:anywhere !important; word-break:normal !important; }
-  body.stc-print-monthly #reportOutput .tablewrap { overflow:visible !important; border-radius:0 !important; box-shadow:none !important; }
-  body.stc-print-monthly #reportOutput .stc-monthly-detail-multipage { break-before:auto !important; page-break-before:auto !important; }
-  body.stc-print-monthly #reportOutput table.stc-monthly-detail-table { width:100% !important; table-layout:fixed !important; break-inside:auto !important; page-break-inside:auto !important; }
-  body.stc-print-monthly #reportOutput table.stc-monthly-detail-table thead { display:table-header-group !important; }
-  body.stc-print-monthly #reportOutput table.stc-monthly-detail-table thead tr { break-inside:avoid !important; page-break-inside:avoid !important; }
-  body.stc-print-monthly #reportOutput table.stc-monthly-detail-table tbody tr { break-inside:avoid !important; page-break-inside:avoid !important; }
-  /* This is the same report heading content, repeated by the table header only when the ledger continues. */
-  body.stc-print-monthly #reportOutput .print-signatures {
-    position:fixed !important; left:10mm !important; right:10mm !important; bottom:13mm !important;
-    display:flex !important; justify-content:space-between !important; gap:10mm !important;
-    margin:0 !important; padding:0 !important; background:#fff !important; z-index:1000000 !important;
-  }
-  body.stc-print-monthly #reportOutput .print-signatures span {
-    display:block !important; width:30% !important; min-height:9mm !important;
-    border-top:1px solid #344c5e !important; padding-top:2mm !important;
-    text-align:center !important; font-size:8pt !important; color:#263d50 !important;
-  }
-  body.stc-print-monthly #reportOutput .stc-print-user {
-    position:fixed !important; left:10mm !important; right:10mm !important; bottom:5mm !important;
-    display:block !important; margin:0 !important; padding:1mm 2mm !important;
-    border:0 !important; border-top:0.5pt solid #b8c5cf !important; background:#fff !important;
-    text-align:center !important; font-size:7.5pt !important; color:#344c5e !important; z-index:1000000 !important;
-  }
-  body.stc-print-monthly #reportOutput .stc-meta { display:none !important; }
-}
-</style>
 
-<style id="stc-monthly-print-authoritative-final-v2">
-/* Monthly statement only: one continuous A4 ledger, repeated original brand header, in-page frame. */
-@page stcMonthlyFinal {
-  size: A4 portrait;
-  margin: 37mm 10mm 29mm 10mm;
-}
-@media print {
-  body.stc-print-monthly { page: stcMonthlyFinal !important; background:#fff !important; margin:0 !important; padding:0 !important; }
-  html:has(body.stc-print-monthly) { margin:0 !important; padding:0 !important; }
-  body.stc-print-monthly::before {
-    content:"" !important; position:fixed !important; inset:2.5mm !important;
-    box-sizing:border-box !important; border:0.75pt solid #71869a !important;
-    pointer-events:none !important; z-index:999999 !important;
-  }
-  body.stc-print-monthly #reports {
-    display:block !important; position:static !important; width:100% !important;
-    max-width:none !important; margin:0 !important; padding:0 !important;
-    min-height:0 !important; height:auto !important; box-sizing:border-box !important;
-  }
-  body.stc-print-monthly #reportOutput {
-    display:block !important; position:static !important;
-    width:100% !important; max-width:none !important; min-height:231mm !important;
-    height:auto !important; margin:0 !important; padding:0 !important; gap:2mm !important;
-    box-sizing:border-box !important; overflow:visible !important; transform:none !important;
-    border:0 !important; border-radius:0 !important; box-shadow:none !important;
-    background:#fff !important; color:#203449 !important;
-    font-family:"Noto Sans Bengali","Noto Sans Bengali UI",system-ui,Arial,sans-serif !important;
-    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;
-  }
-  /* Original institution heading repeats automatically on every printed page. */
-  body.stc-print-monthly #reportOutput .stc-report-head {
-    position:fixed !important; top:-33mm !important; left:10mm !important; right:10mm !important;
-    display:flex !important; align-items:center !important; justify-content:space-between !important;
-    gap:7mm !important; box-sizing:border-box !important; padding:4mm 5mm !important;
-    margin:0 !important; border-radius:0 !important; border:0 !important;
-    border-bottom:2.5pt solid #d4ad63 !important;
-    background:linear-gradient(112deg,#102f49 0%,#176078 68%,#b78b43 145%) !important;
-    color:#fff !important; box-shadow:none !important; z-index:1000000 !important;
-    break-inside:avoid !important; page-break-inside:avoid !important;
-    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;
-  }
-  body.stc-print-monthly #reportOutput .stc-report-head h2 { color:#fff !important; font-size:16pt !important; line-height:1.1 !important; margin:0 0 1mm !important; }
-  body.stc-print-monthly #reportOutput .stc-report-head p,
-  body.stc-print-monthly #reportOutput .stc-report-tag,
-  body.stc-print-monthly #reportOutput .stc-report-tag small { color:#eaf3f7 !important; font-size:8pt !important; line-height:1.15 !important; margin:1mm 0 !important; }
-  body.stc-print-monthly #reportOutput .stc-contact-email { color:#ffd36e !important; font-size:8.5pt !important; font-weight:700 !important; text-align:left !important; }
-  /* Keep the complete summary and ledger in normal flow; no fixed/overlapping content. */
-  body.stc-print-monthly #reportOutput .stc-kpis { display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:2mm !important; margin:0 0 1mm !important; break-inside:avoid !important; }
-  body.stc-print-monthly #reportOutput .stc-kpis .card { min-width:0 !important; padding:2mm !important; border-radius:2mm !important; box-shadow:none !important; break-inside:avoid !important; }
-  body.stc-print-monthly #reportOutput .stc-kpis .metric { font-size:11pt !important; line-height:1.15 !important; margin:1mm 0 !important; }
-  body.stc-print-monthly #reportOutput .stc-kpis .card small { font-size:7.5pt !important; }
-  body.stc-print-monthly #reportOutput .stc-chart-grid { display:none !important; }
-  body.stc-print-monthly #reportOutput .stc-grid { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:2mm !important; margin:0 0 1mm !important; }
-  body.stc-print-monthly #reportOutput .stc-mini { min-width:0 !important; padding:2mm !important; border-radius:1.5mm !important; box-shadow:none !important; break-inside:avoid !important; }
-  body.stc-print-monthly #reportOutput h3 { font-size:8.5pt !important; line-height:1.15 !important; margin:0 0 1.5mm !important; padding:0 0 0 1.5mm !important; }
-  body.stc-print-monthly #reportOutput .stc-mini table { width:100% !important; min-width:0 !important; table-layout:fixed !important; border-collapse:collapse !important; }
-  body.stc-print-monthly #reportOutput .stc-mini th,
-  body.stc-print-monthly #reportOutput .stc-mini td { font-size:7.5pt !important; line-height:1.12 !important; padding:1mm !important; white-space:normal !important; overflow-wrap:anywhere !important; }
-  body.stc-print-monthly #reportOutput .tablewrap { display:block !important; width:100% !important; overflow:visible !important; border:0.5pt solid #9aa8b3 !important; border-radius:0 !important; box-shadow:none !important; }
-  body.stc-print-monthly #reportOutput .stc-monthly-detail-multipage { display:block !important; min-height:145mm !important; break-before:auto !important; page-break-before:auto !important; }
-  body.stc-print-monthly #reportOutput .stc-monthly-detail-multipage > h3 { margin:1mm 0 !important; }
-  body.stc-print-monthly #reportOutput table.stc-monthly-detail-table {
-    display:table !important; width:100% !important; min-width:0 !important; height:auto !important;
-    table-layout:fixed !important; border-collapse:collapse !important; margin:0 !important;
-    break-before:auto !important; page-break-before:auto !important; break-inside:auto !important; page-break-inside:auto !important;
-  }
-  body.stc-print-monthly #reportOutput table.stc-monthly-detail-table > thead { display:table-header-group !important; }
-  body.stc-print-monthly #reportOutput table.stc-monthly-detail-table > thead > tr { display:table-row !important; break-inside:avoid !important; page-break-inside:avoid !important; }
-  body.stc-print-monthly #reportOutput table.stc-monthly-detail-table th,
-  body.stc-print-monthly #reportOutput table.stc-monthly-detail-table td {
-    font-family:"Noto Sans Bengali","Noto Sans Bengali UI",system-ui,Arial,sans-serif !important;
-    font-size:7.5pt !important; line-height:1.14 !important; padding:1.2mm 1mm !important;
-    white-space:normal !important; overflow-wrap:anywhere !important; word-break:normal !important;
-    border:0.5pt solid #9aa8b3 !important;
-  }
-  body.stc-print-monthly #reportOutput table.stc-monthly-detail-table th { background:#173f59 !important; color:#fff !important; }
-  body.stc-print-monthly #reportOutput table.stc-monthly-detail-table tbody tr { break-inside:avoid !important; page-break-inside:avoid !important; }
-  /* The original signature block and maker/date footer repeat on each page, inside the border. */
-  body.stc-print-monthly #reportOutput .print-signatures {
-    position:fixed !important; left:10mm !important; right:10mm !important; bottom:-12mm !important;
-    display:flex !important; justify-content:space-between !important; gap:8mm !important;
-    margin:0 !important; padding:0 !important; background:#fff !important; z-index:1000000 !important;
-  }
-  body.stc-print-monthly #reportOutput .print-signatures span {
-    display:block !important; width:30% !important; min-height:8mm !important;
-    border-top:0.7pt solid #344c5e !important; padding-top:1.5mm !important;
-    text-align:center !important; font-size:7.5pt !important; color:#263d50 !important;
-  }
-  body.stc-print-monthly #reportOutput .stc-print-user {
-    position:fixed !important; left:10mm !important; right:10mm !important; bottom:-24mm !important;
-    display:block !important; box-sizing:border-box !important; margin:0 !important;
-    padding:1mm 2mm !important; border:0 !important; border-top:0.5pt solid #b8c5cf !important;
-    background:#fff !important; text-align:center !important; font-size:7pt !important;
-    line-height:1.1 !important; color:#344c5e !important; z-index:1000000 !important;
-  }
-  body.stc-print-monthly #reportOutput .stc-meta { display:none !important; }
-  body.stc-print-monthly #reports .no-print,
-  body.stc-print-monthly #reports button,
-  body.stc-print-monthly #reports form { display:none !important; }
-  body.stc-print-monthly #reportOutput,
-  body.stc-print-monthly #reportOutput * { font-family:"Noto Sans Bengali","Noto Sans Bengali UI",system-ui,Arial,sans-serif !important; }
-}
-</style>
+
+
 
 
 <style id="stc-print-layout-authoritative-2026">
@@ -3207,26 +2906,7 @@ button:focus-visible,input:focus,select:focus,textarea:focus{outline-color:#d9a4
  #reportOutput .stc-monthly-brand{gap:8px!important}
  #reportOutput .stc-monthly-brand img{width:112px!important;height:75px!important}
 }
-@media print{
- body.stc-print-monthly #reportOutput > .stc-report-head{
-  top:-31mm!important;min-height:29mm!important;max-height:29mm!important;
-  padding:1mm 3mm!important;overflow:hidden!important;align-items:center!important;
- }
- body.stc-print-monthly #reportOutput .stc-monthly-brand{gap:3mm!important;align-items:center!important}
- body.stc-print-monthly #reportOutput .stc-monthly-brand img{
-  width:36mm!important;height:24mm!important;max-width:36mm!important;max-height:24mm!important;
-  object-fit:contain!important;object-position:center!important;background:#fff!important;
-  border:0!important;padding:0!important;filter:none!important;opacity:1!important;
- }
- body.stc-print-monthly #reportOutput .stc-report-head h2{
-  color:#ffd36e!important;-webkit-text-fill-color:#ffd36e!important;font-size:15pt!important;
- }
- body.stc-print-monthly #reportOutput .stc-contact-email{display:none!important}
- body.stc-print-monthly #reportOutput .stc-print-user{
-  bottom:-23mm!important;left:9mm!important;right:9mm!important;
-  text-align:center!important;font-size:7pt!important;
- }
-}
+
 </style>
 
 <style id="stc-monthly-statement-final-override-v2">
@@ -3256,49 +2936,6 @@ button:focus-visible,input:focus,select:focus,textarea:focus{outline-color:#d9a4
  #reportOutput .stc-monthly-brand{gap:8px!important;padding:5px!important}
  #reportOutput .stc-monthly-brand img{width:118px!important;height:79px!important}
 }
-@media print{
- body.stc-print-monthly #reportOutput .stc-report-head{
-  position:relative!important;top:auto!important;left:auto!important;right:auto!important;
-  display:flex!important;align-items:center!important;justify-content:space-between!important;
-  gap:4mm!important;min-height:30mm!important;max-height:none!important;
-  height:auto!important;overflow:visible!important;padding:2mm 3mm!important;
-  margin:0 0 3mm!important;background:#071f3c!important;
-  border:1.2pt solid #d5a43a!important;border-bottom:2.5pt solid #d5a43a!important;
-  border-radius:2mm!important;box-shadow:none!important;
-  -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
- }
- body.stc-print-monthly #reportOutput .stc-monthly-brand{
-  display:flex!important;align-items:center!important;gap:3mm!important;
-  padding:0!important;min-width:0!important;flex:1 1 auto!important;
- }
- body.stc-print-monthly #reportOutput .stc-monthly-brand img{
-  display:block!important;width:42mm!important;height:28mm!important;
-  max-width:42mm!important;max-height:28mm!important;object-fit:contain!important;
-  object-position:center!important;background:#fff!important;border:0!important;
-  border-radius:0!important;padding:0!important;filter:none!important;opacity:1!important;
-  mix-blend-mode:normal!important;flex:0 0 auto!important;
- }
- body.stc-print-monthly #reportOutput .stc-monthly-brand h2{
-  color:#ffd36e!important;-webkit-text-fill-color:#ffd36e!important;
-  font-size:15pt!important;font-weight:900!important;
- }
- body.stc-print-monthly #reportOutput .stc-monthly-brand p{
-  color:#fff!important;-webkit-text-fill-color:#fff!important;
- }
- body.stc-print-monthly #reportOutput .stc-monthly-brand p:last-child{
-  color:#ffd36e!important;-webkit-text-fill-color:#ffd36e!important;font-weight:800!important;
- }
- body.stc-print-monthly #reportOutput .stc-report-tag{
-  color:#fff!important;background:#102d4d!important;border:1px solid #d5a43a!important;
-  flex:0 0 auto!important;
- }
- body.stc-print-monthly #reportOutput .stc-print-user{
-  position:fixed!important;left:10mm!important;right:10mm!important;bottom:5mm!important;
-  display:block!important;margin:0!important;padding:1.5mm 2mm!important;
-  border:0!important;border-top:.6pt solid #d5a43a!important;
-  background:#fff!important;color:#24364a!important;text-align:center!important;
-  font-size:7pt!important;line-height:1.15!important;
- }
-}
+
 </style>
 </body></html>
