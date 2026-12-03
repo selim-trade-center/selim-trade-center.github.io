@@ -9,7 +9,7 @@
   "theme_color": "#0b1d38",
   "icons": [
     {
-      "src": "logo.webp",
+      "src": "logo.webp?v=20261203",
       "sizes": "any",
       "type": "image/webp",
       "purpose": "any"
