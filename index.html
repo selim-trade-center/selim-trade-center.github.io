@@ -1479,7 +1479,8 @@ async function printFinancialReport(period){
  const bn=v=>String(v).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)]);
  const user=signedInUser||{},prepared=user.role==='admin'?'Admin':([user.username,user.userName,user.user_name,user.name].find(v=>v&&!String(v).includes('@'))||'—');
  const now=new Date(),date=fmtDate(now),time=(()=>{let h=now.getHours(),a=h>=12?'PM':'AM';h=h%12||12;return String(h).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+':'+String(now.getSeconds()).padStart(2,'0')+' '+a;})();
- const month=(source.querySelector('.stc-report-tag')?.innerText||'').split('\n')[1]||(document.getElementById('reportMonth')?.value||'');
+ const monthISO=document.getElementById('reportMonth')?.value||'';
+ const month=(source.querySelector('.stc-report-tag')?.innerText||'').split('\n')[1]||monthISO;
  const ico=(kind)=>{const p={cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',user:'<circle cx="12" cy="8" r="3.2"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21"/>',mail:'<rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>'};return '<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:#f1c75b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round">'+p[kind]+'</svg>';};
  const head='<header class="m-head"><div class="m-logo"><img src="logo.webp" alt="Selim Trade Center"></div><div class="m-center"><b>সেলিম ট্রেড সেন্টার</b><i></i><span>আদালত সড়ক, খাগড়াছড়ি সদর,</span><span>খাগড়াছড়ি-৮৮০০</span><em>'+ico('mail')+' selimtradecenterinfo@gmail.com</em></div><div class="m-meta"><div>'+ico('cal')+'<span>রিপোর্টের ধরন</span><b>:</b><strong>মাসিক স্টেটমেন্ট</strong></div><div>'+ico('cal')+'<span>রিপোর্ট মাস</span><b>:</b><strong>'+bn(month)+'</strong></div><div>'+ico('clock')+'<span>রিপোর্ট তৈরির সময়</span><b>:</b><strong>'+date+' · '+time+'</strong></div><div>'+ico('user')+'<span>প্রস্তুতকারী</span><b>:</b><strong class="m-user">'+esc(prepared)+'</strong></div></div></header>';
  const sig='<div class="m-sign"><div><i></i><b>প্রস্তুতকারীর স্বাক্ষর</b></div><div><i></i><b>হিসাবরক্ষকের স্বাক্ষর</b></div><div><i></i><b>অনুমোদনকারীর স্বাক্ষর</b></div></div>';
@@ -1489,8 +1490,8 @@ async function printFinancialReport(period){
  const accountOf=p=>(p.account==='bank'||p.account==='cheque')?'bank':'cash';
  const signedAmount=p=>(isExp(p)?-1:1)*Number(p.amount||0);
  const opening={cash:Number(db.openingBalances?.cash||0),bank:Number(db.openingBalances?.bank||0)};
- allPayments.filter(p=>String(p.date||p.month||'').slice(0,7)<month).forEach(p=>{opening[accountOf(p)]+=signedAmount(p);});
- const periodRows=allPayments.filter(p=>(String(p.date||'').slice(0,7)===month)||(!p.date&&p.month===month));
+ allPayments.filter(p=>String(p.date||p.month||'').slice(0,7)<monthISO).forEach(p=>{opening[accountOf(p)]+=signedAmount(p);});
+ const periodRows=allPayments.filter(p=>(String(p.date||'').slice(0,7)===monthISO)||(!p.date&&p.month===monthISO));
  const methodTotals={cash:{income:0,expense:0},bank:{income:0,expense:0}};
  periodRows.forEach(p=>{const a=accountOf(p);methodTotals[a][isExp(p)?'expense':'income']+=Number(p.amount||0);});
  const methodRow=(label,a)=>'<tr><td>'+label+'</td><td>'+money(opening[a])+'</td><td>'+money(methodTotals[a].income)+'</td><td>'+money(methodTotals[a].expense)+'</td><td>'+money(methodTotals[a].income-methodTotals[a].expense)+'</td></tr>';
