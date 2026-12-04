@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stc-selim-v49';
+const CACHE_NAME = 'stc-selim-v50';
 const APP_URL = new URL('./index.html', self.registration.scope).href;
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
