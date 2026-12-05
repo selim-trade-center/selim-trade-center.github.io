@@ -877,7 +877,7 @@ function fmtDate(value){
 function fmtDateTime(value){const d=value instanceof Date?value:new Date(value);if(Number.isNaN(d.getTime()))return '—';return `${fmtDate(d)} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}
 function stcVoucherNo(p){const year=String(new Date(p.date||Date.now()).getFullYear()).slice(-2);const unique=Number(p.id).toString(36).toUpperCase();return 'RC-'+year+'-'+unique;}
 function stcReportVoucherNo(p){return stcVoucherNo(p);}
-function stcReceiptNo(p){return String(Number(p.id));}
+function stcReceiptNo(p){if(p.voucherNo)return String(p.voucherNo);const rows=(db.payments||[]).slice().sort((a,b)=>Number(a.id)-Number(b.id));const index=rows.findIndex(x=>String(x.id)===String(p.id));return String(index>=0?index+1:1).padStart(3,'0');}
 
 const todayLabel=document.getElementById('dashboardToday');if(todayLabel)todayLabel.textContent=fmtDate(new Date());
 const AUDIT_KEY='stc_account_audit_v1';
@@ -1258,7 +1258,8 @@ document.getElementById('paymentForm').onsubmit=e=>{
   }
   months=[...new Set(months)].map(m=>m.slice(3)+'-'+m.slice(0,2));
   const date=val('payDate');
-  db.payments.push({id:Date.now(),date,shopId:Number(val('payShop')),month:date.slice(0,7),months,
+  const nextVoucherNo=Math.max(db.payments.length,...db.payments.map(p=>Number(p.voucherNo)||0))+1;
+  db.payments.push({id:Date.now(),voucherNo:String(nextVoucherNo).padStart(3,'0'),date,shopId:Number(val('payShop')),month:date.slice(0,7),months,
     direction:val('payDirection'),type:val('payType'),account:val('payAccount'),
     chequeNo:val('payChequeNo').trim(),chequeBank:val('payChequeBank').trim(),chequeDate:val('payChequeDate'),chequeStatus:val('payAccount')==='cheque'?val('payChequeStatus'):'cleared',
     amount:Number(val('amount')),note:val('note').trim()});
