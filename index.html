@@ -877,6 +877,7 @@ function fmtDate(value){
 function fmtDateTime(value){const d=value instanceof Date?value:new Date(value);if(Number.isNaN(d.getTime()))return '—';return `${fmtDate(d)} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}
 function stcVoucherNo(p){const year=String(new Date(p.date||Date.now()).getFullYear()).slice(-2);const unique=Number(p.id).toString(36).toUpperCase();return 'RC-'+year+'-'+unique;}
 function stcReportVoucherNo(p){return stcVoucherNo(p);}
+function stcReceiptNo(p){return String(Number(p.id));}
 
 const todayLabel=document.getElementById('dashboardToday');if(todayLabel)todayLabel.textContent=fmtDate(new Date());
 const AUDIT_KEY='stc_account_audit_v1';
@@ -1048,7 +1049,7 @@ function amountInBanglaWords(value){
 }
 function printReceipt(id){
  const p=db.payments.find(x=>x.id===id);if(!p)return;
- const shop=db.shops.find(s=>s.id==p.shopId)||{},receiptNo=stcVoucherNo(p),isExpense=p.direction==='expense',u=signedInUser||{},printed=fmtDateTime(new Date());
+ const shop=db.shops.find(s=>s.id==p.shopId)||{},receiptNo=stcReceiptNo(p),isExpense=p.direction==='expense',u=signedInUser||{},printed=fmtDateTime(new Date());
  const months=(p.months||[]).length?p.months.map(formatArrearsMonth).join(', '):(p.month?formatArrearsMonth(p.month):'—');
  const amount=Number(p.amount)||0,type=String(p.type||''),note=String(p.note||'');
  const cats=[
