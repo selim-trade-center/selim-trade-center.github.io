@@ -877,7 +877,7 @@ function fmtDate(value){
 function fmtDateTime(value){const d=value instanceof Date?value:new Date(value);if(Number.isNaN(d.getTime()))return '—';return `${fmtDate(d)} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}
 function stcVoucherNo(p){const year=String(new Date(p.date||Date.now()).getFullYear()).slice(-2);const unique=Number(p.id).toString(36).toUpperCase();return 'RC-'+year+'-'+unique;}
 function stcReportVoucherNo(p){return stcVoucherNo(p);}
-function stcReceiptNo(p){if(p.voucherNo)return String(p.voucherNo);const rows=(db.payments||[]).slice().sort((a,b)=>Number(a.id)-Number(b.id));const index=rows.findIndex(x=>String(x.id)===String(p.id));return String(index>=0?index+1:1).padStart(3,'0');}
+function stcReceiptNo(p){const year=String(new Date(p.date||Date.now()).getFullYear()).slice(-2);const unique=String(p.voucherNo||'').replace(/\D/g,'').slice(-6).padStart(6,'0');return `RC-${year}-${unique}`;}
 async function reserveVoucherNo(){
   const used=new Set((db.payments||[]).map(p=>String(p.voucherNo||'')));
   for(let attempt=0;attempt<100;attempt++){
