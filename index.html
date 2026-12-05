@@ -1072,8 +1072,9 @@ function amountInBanglaWords(value){
   if(poisha)out+=' '+under1000(poisha)+' পয়সা';
   return out+' মাত্র';
 }
-function printReceipt(id){
+async function printReceipt(id){
  const p=db.payments.find(x=>x.id===id);if(!p)return;
+ if(!/^\\d{6}$/.test(String(p.voucherNo||''))){try{p.voucherNo=await reserveVoucherNo();save();}catch(error){alert(error.message||'ইউনিক ভাউচার নম্বর তৈরি করা যায়নি।');return;}}
  const shop=db.shops.find(s=>s.id==p.shopId)||{},receiptNo=stcReceiptNo(p),isExpense=p.direction==='expense',u=signedInUser||{},printed=fmtDateTime(new Date());
  const months=(p.months||[]).length?p.months.map(formatArrearsMonth).join(', '):(p.month?formatArrearsMonth(p.month):'—');
  const amount=Number(p.amount)||0,type=String(p.type||''),note=String(p.note||'');
