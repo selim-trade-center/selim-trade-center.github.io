@@ -878,24 +878,30 @@ function fmtDateTime(value){const d=value instanceof Date?value:new Date(value);
 function stcVoucherNo(p){const year=String(new Date(p.date||Date.now()).getFullYear()).slice(-2);const unique=Number(p.id).toString(36).toUpperCase();return 'RC-'+year+'-'+unique;}
 function stcReportVoucherNo(p){return stcVoucherNo(p);}
 function stcReceiptNo(p){if(p.voucherNo)return String(p.voucherNo);const rows=(db.payments||[]).slice().sort((a,b)=>Number(a.id)-Number(b.id));const index=rows.findIndex(x=>String(x.id)===String(p.id));return String(index>=0?index+1:1).padStart(3,'0');}
-const STC_VOUCHER_COUNTER_KEY='stc_voucher_sequence_v1';
 async function reserveVoucherNo(){
-  const currentMax=Math.max(0,(db.payments||[]).length,...(db.payments||[]).map(p=>Number(p.voucherNo)||0));
-  const localMax=Number(localStorage.getItem(STC_VOUCHER_COUNTER_KEY)||0);
-  let next=Math.max(currentMax,localMax)+1;
-  if(signedInUser&&navigator.onLine){
-    try{
-      const ref=fbDb.collection('settings').doc('voucherCounter');
-      await fbDb.runTransaction(async tx=>{
-        const snap=await tx.get(ref);
-        const cloudMax=snap.exists?Number(snap.data().value)||0:0;
-        next=Math.max(currentMax,localMax,cloudMax)+1;
-        tx.set(ref,{value:next,updatedAt:new Date().toISOString()});
-      });
-    }catch(error){console.warn('Cloud voucher counter unavailable; using local counter:',error);}
+  const used=new Set((db.payments||[]).map(p=>String(p.voucherNo||'')));
+  for(let attempt=0;attempt<100;attempt++){
+    const candidate=String(Math.floor(100000+Math.random()*900000));
+    if(used.has(candidate))continue;
+    if(signedInUser&&navigator.onLine){
+      try{
+        const ref=fbDb.collection('settings').doc('voucher_no_'+candidate);
+        const claimed=await fbDb.runTransaction(async tx=>{
+          const snap=await tx.get(ref);
+          if(snap.exists)return false;
+          tx.set(ref,{number:candidate,createdAt:new Date().toISOString()});
+          return true;
+        });
+        if(claimed)return candidate;
+        continue;
+      }catch(error){
+        console.warn('Cloud voucher uniqueness check unavailable:',error);
+        throw new Error('ইউনিক ভাউচার নম্বর যাচাই করা যাচ্ছে না। ইন্টারনেট সংযোগ ঠিক করে আবার চেষ্টা করুন।');
+      }
+    }
+    if(!used.has(candidate))return candidate;
   }
-  localStorage.setItem(STC_VOUCHER_COUNTER_KEY,String(next));
-  return String(next).padStart(3,'0');
+  throw new Error('নতুন ইউনিক ভাউচার নম্বর তৈরি করা যায়নি। আবার চেষ্টা করুন।');
 }
 
 const todayLabel=document.getElementById('dashboardToday');if(todayLabel)todayLabel.textContent=fmtDate(new Date());
