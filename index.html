@@ -1283,7 +1283,7 @@ document.getElementById('paymentForm').onsubmit=async e=>{
   }
   months=[...new Set(months)].map(m=>m.slice(3)+'-'+m.slice(0,2));
   const date=val('payDate');
-  const nextVoucherNo=await reserveVoucherNo();
+  let nextVoucherNo;try{nextVoucherNo=await reserveVoucherNo();}catch(error){alert(error.message||'ইউনিক ভাউচার নম্বর তৈরি করা যায়নি।');return;}
   db.payments.push({id:Date.now(),voucherNo:nextVoucherNo,date,shopId:Number(val('payShop')),month:date.slice(0,7),months,
     direction:val('payDirection'),type:val('payType'),account:val('payAccount'),
     chequeNo:val('payChequeNo').trim(),chequeBank:val('payChequeBank').trim(),chequeDate:val('payChequeDate'),chequeStatus:val('payAccount')==='cheque'?val('payChequeStatus'):'cleared',
